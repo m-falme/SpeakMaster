@@ -1,0 +1,847 @@
+/* Lobby */
+
+.lobby-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 30px 0 24px;
+}
+
+.lobby-head > div {
+  flex: 1;
+}
+
+.lobby-head h1 {
+  font-size: 34px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.lobby-head p {
+  /* Room for two lines, so the doors never move when the hint changes. */
+  min-height: 44px;
+  margin-top: 4px;
+  color: var(--ink-secondary);
+}
+
+.drill-card {
+  display: flex;
+  width: 440px;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--accent-brass-border);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.drill-card > div {
+  flex: 1;
+}
+
+.drill-card h2 {
+  color: var(--accent-brass);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.drill-card p {
+  min-height: 0;
+  margin: 0;
+  color: var(--ink-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* Doors: the Lobby uses the full size, the landing page the small one. */
+
+.hallway {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.door {
+  position: relative;
+  display: flex;
+  height: 495px;
+  padding: 10px 10px 12px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px 18px 8px 8px;
+  background: var(--door-frame);
+  box-shadow: inset 0 2px 8px rgba(24, 23, 21, 0.06);
+  transition:
+    border-color 320ms var(--ease-door),
+    box-shadow 320ms var(--ease-door);
+}
+
+/* The warm light in the gap, faded in because gradients cannot animate. */
+.door::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--door-ajar);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-door);
+}
+
+.door-leaf {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px 12px 4px 4px;
+  background: var(--bg-surface);
+  box-shadow: 0 4px 12px rgba(24, 23, 21, 0.05);
+  transform-origin: left center;
+  transition:
+    transform 320ms var(--ease-door),
+    box-shadow 320ms var(--ease-door),
+    border-color 320ms var(--ease-door);
+}
+
+.door:hover,
+.door:focus-visible {
+  z-index: 1;
+  border-color: var(--accent-primary);
+  box-shadow: 0 18px 36px rgba(15, 92, 82, 0.14);
+}
+
+.door:hover::before,
+.door:focus-visible::before {
+  opacity: 1;
+}
+
+.door:hover .door-leaf,
+.door:focus-visible .door-leaf {
+  border-color: var(--accent-primary);
+  box-shadow: 12px 14px 28px rgba(24, 23, 21, 0.16);
+  transform: perspective(1200px) rotateY(-12deg);
+}
+
+/* With reduced motion the door only changes colour; it does not swing. */
+@media (prefers-reduced-motion: reduce) {
+  .door:hover .door-leaf,
+  .door:focus-visible .door-leaf {
+    transform: none;
+  }
+}
+
+.door-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.door-number {
+  color: var(--accent-brass);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.door-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.door-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-positive);
+}
+
+.door-status-later::before {
+  border: 1.5px solid var(--ink-muted);
+  background: none;
+}
+
+.door-window {
+  position: relative;
+  height: 235px;
+  flex-shrink: 0;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.door-window svg {
+  width: 100%;
+  height: 100%;
+}
+
+.door-handle {
+  position: absolute;
+  top: 274px;
+  right: 10px;
+  width: 4px;
+  height: 34px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #c89b3c 0%, #8a5a10 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.door-title {
+  margin-bottom: 6px;
+  padding-right: 12px;
+  font-size: 21px;
+  line-height: 1.18;
+}
+
+.door-about {
+  flex: 1;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.door-action {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.door-action span {
+  transition: transform 320ms var(--ease-door);
+}
+
+.door:hover .door-action,
+.door:focus-visible .door-action {
+  color: var(--accent-primary);
+}
+
+.door:hover .door-action span:first-child,
+.door:focus-visible .door-action span:first-child {
+  transform: translateX(4px);
+}
+
+.door-hint {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  z-index: 2;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 180ms ease;
+  white-space: nowrap;
+}
+
+.door:hover .door-hint,
+.door:focus-visible .door-hint {
+  opacity: 1;
+}
+
+.hallway-small {
+  gap: 16px;
+}
+
+.hallway-small .door {
+  height: 226px;
+  padding: 8px 8px 9px;
+  border-radius: 16px 16px 7px 7px;
+}
+
+.hallway-small .door-leaf {
+  padding: 9px 11px 8px;
+  border-radius: 10px 10px 4px 4px;
+}
+
+.hallway-small .door-top {
+  margin-bottom: 7px;
+}
+
+.hallway-small .door-number,
+.hallway-small .door-status {
+  font-size: 10px;
+}
+
+.hallway-small .door-window {
+  height: 76px;
+  margin-bottom: 9px;
+  border-radius: 7px;
+}
+
+.hallway-small .door-handle {
+  top: 50px;
+  right: 15px;
+  width: 3.5px;
+  height: 26px;
+}
+
+.hallway-small .door-title {
+  margin-bottom: 3px;
+  padding-right: 8px;
+  font-size: 17px;
+  line-height: 1.15;
+}
+
+.hallway-small .door-status::before {
+  width: 5px;
+  height: 5px;
+}
+
+.hallway-small .door-about {
+  padding-right: 6px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.hallway-small .door-action {
+  margin-top: 6px;
+  padding-top: 6px;
+  font-size: 11.5px;
+}
+
+.last-session {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 14px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+.last-session strong {
+  color: var(--ink-primary);
+}
+
+/* Panel and presentation pickers */
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.pick-card {
+  position: relative;
+  display: flex;
+  grid-column: span 2;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pick-card:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.pick-card:hover,
+.pick-card:focus-visible,
+.role-card:hover,
+.role-card:focus-within {
+  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-accent);
+}
+
+.pick-scene {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.pick-count {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(17, 19, 21, 0.82);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pick-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 22px 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pick-card h2 {
+  margin-bottom: 8px;
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.pick-card p {
+  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.pick-foot {
+  display: flex;
+  justify-content: space-between;
+  margin: 16px 22px 0;
+  padding: 13px 0 16px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.picker-two {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.picker-two .pick-card {
+  grid-column: auto;
+  border-radius: 18px;
+}
+
+.picker-two .pick-scene {
+  height: 290px;
+}
+
+.picker-two .pick-body {
+  padding: 22px 26px 0;
+}
+
+.picker-two .pick-foot {
+  margin: 18px 26px 0;
+  padding: 15px 0 18px;
+  font-size: 14px;
+}
+
+.picker-two h2 {
+  font-size: 28px;
+}
+
+.picker-two .pick-body > p {
+  font-size: 14.5px;
+}
+
+.picker-two .pick-count {
+  bottom: 12px;
+  left: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.split-scene {
+  display: grid;
+  height: 100%;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 3px;
+  background: var(--bg-canvas);
+}
+
+.split-scene > div {
+  position: relative;
+  overflow: hidden;
+}
+
+/* The photograph stops where the label band starts. */
+.scene-photo {
+  position: absolute;
+  inset: 0 0 32px;
+}
+
+/* Taller than its frame, so the last listener runs under the label band. */
+.call {
+  display: grid;
+  height: 310px;
+  grid-template-columns: 68% 32%;
+  gap: 8px;
+  padding: 12px;
+  background: var(--stage-charcoal);
+}
+
+.call-slide {
+  padding: 22px 24px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #181715;
+}
+
+.call-slide small {
+  display: block;
+  color: #a16207;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.call-slide b {
+  display: block;
+  margin: 6px 0 14px;
+  font-size: 21px;
+}
+
+.call-bars {
+  display: flex;
+  height: 120px;
+  align-items: flex-end;
+  gap: 14px;
+  padding-left: 6px;
+  border-bottom: 1.5px solid #d6d0c6;
+}
+
+.call-bars i {
+  width: 34px;
+  border-radius: 3px 3px 0 0;
+  background: #0f5c52;
+}
+
+.call-tiles {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.call-tiles > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #1d2127;
+}
+
+.call-tiles span {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(17, 19, 21, 0.72);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: 600;
+}
+
+.scene-band {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  height: 32px;
+  place-items: center;
+  background: rgba(17, 19, 21, 0.9);
+  color: #f6f4ef;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mode-notes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 16px 0 14px;
+}
+
+.mode-notes > div {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  background: var(--bg-canvas);
+}
+
+.mode-notes h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mode-notes h3 span {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.mode-notes p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pick-card .note {
+  font-size: 12.5px;
+}
+
+.rules {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.rules li {
+  display: flex;
+  gap: 10px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+.rules b {
+  color: var(--ink-primary);
+}
+
+.rule-mark {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--status-positive-border);
+  border-radius: 50%;
+  background: var(--status-positive-soft);
+  color: var(--positive-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rule-mark-no {
+  border-color: var(--status-danger-border);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
+}
+
+/* Boardroom roles and the Beginner Briefing */
+
+.briefing-btn {
+  flex-shrink: 0;
+  padding: 11px 18px;
+  border: 1px solid var(--accent-brass-border);
+  border-radius: 10px;
+  background: var(--accent-brass-soft);
+  color: var(--accent-brass);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.briefing-btn:hover {
+  border-color: var(--accent-brass);
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.role-card {
+  display: flex;
+  min-height: 430px;
+  flex-direction: column;
+  padding: 28px 26px 24px;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.role-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: var(--bg-inset);
+}
+
+.role-card:hover .role-icon,
+.role-card:focus-within .role-icon {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+}
+
+.role-kicker {
+  margin-bottom: 6px;
+  color: var(--accent-brass);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.role-card h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  line-height: 1.5;
+}
+
+.role-card h2 small {
+  color: var(--ink-secondary);
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.role-card p {
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.role-card .role-time {
+  margin: auto 0 14px;
+  padding-top: 22px;
+  margin-top: auto;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.role-card:hover .btn,
+.role-card:focus-within .btn {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+
+.seat-note {
+  margin-top: 22px;
+  padding: 16px 22px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+
+.seat-note strong {
+  color: var(--ink-primary);
+}
+
+.briefing {
+  width: 880px;
+  margin: 72px auto auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  background: var(--dialog);
+  box-shadow: 0 30px 80px rgba(24, 23, 21, 0.28);
+  color: var(--ink-primary);
+}
+
+.briefing::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+
+.briefing-head {
+  padding: 26px 30px 0;
+}
+
+.briefing-head h2 {
+  margin-top: 6px;
+  font-size: 30px;
+}
+
+.briefing-head p:last-child {
+  margin-top: 6px;
+  color: var(--ink-secondary);
+}
+
+.briefing-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 18px 30px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.briefing-tabs button {
+  margin-bottom: -1px;
+  padding: 10px 14px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.briefing-tabs button[aria-selected="true"] {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.briefing-body {
+  display: grid;
+  min-height: 282px;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-content: start;
+  padding: 22px 30px 8px;
+}
+
+.briefing-body > div {
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-canvas);
+}
+
+.briefing-body h3 {
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.briefing-body p {
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
+
+.briefing-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 30px 24px;
+  color: var(--ink-muted);
+  font-size: 13px;
+}

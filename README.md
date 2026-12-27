@@ -1,0 +1,54 @@
+# SpeakMaster
+
+SpeakMaster is a browser-based coaching system for real speaking situations: interviews, panels and defences, presentations, boardroom meetings, and daily drills. It is designed to measure speech first, then give coaching grounded in those measurements.
+
+It is a final-year project for the BSc Computer Technology at Multimedia University of Kenya.
+
+## Status
+
+Built so far:
+
+- Landing, sign up, log in, forgot password, new password, privacy, and onboarding pages
+- The Lobby with its five doors, the room pickers, and every room setup screen
+- Daylight and Dark Studio themes
+- Email and password accounts, and Google sign-in, through Supabase, once its keys are added
+- CV, job description, and personal statement text kept in the browser with IndexedDB
+
+The mic check, practice rooms, speech measurement, coaching, daily drills, progress, and profile are not built yet. The app says so wherever they appear.
+
+## Stack
+
+- Next.js 16, React 19, and TypeScript in strict mode
+- Ordinary CSS
+- Supabase for accounts and profiles
+- ESLint for linting and Vitest for tests
+
+## Getting started
+
+Requires Node.js 20.9 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000. Every screen can be browsed without any keys.
+
+## Turning on accounts
+
+1. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never commit `.env.local`.
+2. Run the SQL in `supabase/migrations/` on the Supabase project. It creates the `profiles` table, where each user can reach only their own row.
+3. In the Supabase Auth settings, set the site URL and allow `<site address>/auth/confirm` as a redirect address. Confirmation and password-reset emails use it.
+4. For Google sign-in, turn on the Google provider in Supabase and add the Google client ID and secret there, never in this app. In Google Cloud, allow `<Supabase project URL>/auth/v1/callback` as a redirect address. In Supabase, also allow `<site address>/auth/callback`.
+5. Restart `npm run dev`, or build again. These two values are fixed when the app is built.
+
+The other variables in `.env.example` are for later features and must stay on the server.
+
+## Checks
+
+```bash
+npm run typecheck
+npm run lint
+npm test
+npm run build
+```

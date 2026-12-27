@@ -1,0 +1,374 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 1120px;
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+svg,
+img {
+  display: block;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 40px 48px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent-primary);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.text-link {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+.eyebrow {
+  color: var(--accent-brass);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Sits on the text baseline and takes the size and colour of the text. */
+.arrow {
+  display: inline-block;
+  width: 0.78em;
+  height: 0.74em;
+  flex: none;
+  vertical-align: -0.023em;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+/* An arrow stands one word space from its label. */
+.btn:has(> .arrow) {
+  gap: 0.244em;
+}
+
+.btn:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.btn-primary {
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-muted);
+}
+
+.btn-ghost {
+  color: var(--ink-secondary);
+}
+
+.btn-ghost:hover {
+  color: var(--ink-primary);
+}
+
+.btn-wide {
+  width: 100%;
+}
+
+.btn-small {
+  padding: 8px 16px;
+  font-size: 13px;
+}
+
+.mini-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mini-btn:hover {
+  border-color: var(--ink-muted);
+}
+
+.link-btn {
+  color: var(--accent-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Badges, chips, and notes */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-measured {
+  border-color: var(--measured-border);
+  background: var(--measured-bg);
+  color: var(--measured-ink);
+}
+
+.badge-ai {
+  border-color: var(--ai-border);
+  background: var(--ai-bg);
+  color: var(--ai-ink);
+}
+
+.chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.chip-brass {
+  padding: 3px 9px;
+  border: 1px solid var(--accent-brass-border);
+  background: var(--accent-brass-soft);
+  color: var(--accent-brass);
+  font-size: 11px;
+}
+
+.tone {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-inset);
+  color: var(--ink-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.tone-friendly {
+  border-color: var(--status-positive-border);
+  background: var(--status-positive-soft);
+  color: var(--positive-ink);
+}
+
+.tone-tough {
+  border-color: var(--accent-brass-border);
+  background: var(--accent-brass-soft);
+  color: var(--accent-brass);
+}
+
+.step-pill {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.note {
+  padding: 8px 12px;
+  border: 1px solid var(--accent-primary-border);
+  border-radius: 8px;
+  background: var(--accent-primary-soft);
+  color: var(--info-ink);
+  font-size: 12px;
+}
+
+.note-local {
+  border-color: var(--accent-brass-border);
+  background: var(--accent-brass-soft);
+  color: var(--accent-brass);
+}
+
+/* The empty text after the slash keeps the icon out of screen readers. */
+.note-local::before {
+  content: "ℹ " / "";
+}
+
+.note-error {
+  border-color: var(--status-danger-border);
+  background: var(--status-danger-soft);
+  color: var(--status-danger);
+}
+
+/* Page headers shared by pickers and setups */
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 30px 0 24px;
+}
+
+.page-head h1 {
+  font-size: 34px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+}
+
+.page-head > div > p {
+  max-width: 780px;
+  margin-top: 6px;
+  color: var(--ink-secondary);
+  font-size: 15px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 180ms !important;
+    transition-property: opacity, color, background-color, border-color !important;
+  }
+}

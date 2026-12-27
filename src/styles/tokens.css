@@ -1,0 +1,119 @@
+/* Design tokens from Step 2 §4.1 (Daylight) and §4.3 (Dark Studio). */
+
+:root {
+  color-scheme: light;
+
+  --bg-canvas: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-inset: #efece5;
+  --bg-bar: rgba(246, 244, 239, 0.92);
+  --border-subtle: #e2ddd3;
+  --border-strong: #c8c0b2;
+  --ink-primary: #181715;
+  --ink-secondary: #57534e;
+  --ink-muted: #736d66;
+
+  --accent-primary: #0f5c52;
+  --accent-primary-hover: #0b463e;
+  --accent-primary-soft: #e6f2f0;
+  --accent-primary-border: #bfd9d4;
+  --accent-primary-ring: rgba(15, 92, 82, 0.16);
+  --on-accent: #ffffff;
+  --info-ink: #0b463e;
+
+  --accent-brass: #a16207;
+  --accent-brass-soft: #fef7e6;
+  --accent-brass-border: #f3dfb2;
+  --on-brass: #ffffff;
+
+  --status-positive: #15803d;
+  --status-positive-soft: #ecfdf5;
+  --status-positive-border: #bbf7d0;
+  --positive-ink: #166534;
+  --status-caution: #b45309;
+  --status-danger: #b91c1c;
+  --status-danger-soft: #fdecec;
+  --status-danger-border: #f5c6c6;
+
+  --measured-bg: #f1f5f9;
+  --measured-ink: #334155;
+  --measured-border: #cbd5e1;
+  --ai-bg: #fef3c7;
+  --ai-ink: #92400e;
+  --ai-border: #fde68a;
+
+  --door-frame: #eae5db;
+  --door-ajar: linear-gradient(90deg, #e2ddd3 0%, #fff7e0 94%, #fde68a 100%);
+  --niche: radial-gradient(circle at 50% 45%, #fff7e0 0%, #efe6d2 100%);
+  --surprise: linear-gradient(180deg, #fbf8f1 0%, #f3eee3 100%);
+  --dialog: #fffcf8;
+  --scrim: rgba(24, 23, 21, 0.46);
+
+  --shadow-card: 0 2px 10px rgba(24, 23, 21, 0.04);
+  --shadow-raised: 0 12px 28px rgba(24, 23, 21, 0.09);
+  --shadow-panel: 0 24px 60px rgba(24, 23, 21, 0.1);
+  --shadow-accent: 0 14px 30px rgba(15, 92, 82, 0.14);
+
+  /* Stage Charcoal, ready for the active rooms in later slices. */
+  --stage-charcoal: #111315;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-ui: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --ease-door: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-canvas: #121312;
+  --bg-surface: #1b1d1b;
+  --bg-inset: #242724;
+  --bg-bar: rgba(18, 19, 18, 0.92);
+  --border-subtle: #2e322e;
+  --border-strong: #4a504a;
+  --ink-primary: #f4f2ed;
+  --ink-secondary: #a8a49c;
+  --ink-muted: #9b978f;
+
+  --accent-primary: #14b8a6;
+  --accent-primary-hover: #2dd4bf;
+  --accent-primary-soft: #13302c;
+  --accent-primary-border: #1f5a52;
+  --accent-primary-ring: rgba(20, 184, 166, 0.24);
+  --on-accent: #042f2e;
+  --info-ink: #9fe3da;
+
+  --accent-brass: #eab308;
+  --accent-brass-soft: #2b2411;
+  --accent-brass-border: #57481a;
+  --on-brass: #1b1d1b;
+
+  --status-positive: #4ade80;
+  --status-positive-soft: #14291b;
+  --status-positive-border: #24533a;
+  --positive-ink: #86efac;
+  --status-caution: #fbbf24;
+  --status-danger: #f87171;
+  --status-danger-soft: #331b1a;
+  --status-danger-border: #6b2f2c;
+
+  --measured-bg: #222a33;
+  --measured-ink: #cbd5e1;
+  --measured-border: #3d4a5a;
+  --ai-bg: #33270f;
+  --ai-ink: #fcd34d;
+  --ai-border: #614a16;
+
+  --door-frame: #242724;
+  --door-ajar: linear-gradient(90deg, #2e322e 0%, #6b5518 94%, #eab308 100%);
+  --niche: radial-gradient(circle at 50% 45%, #3a3322 0%, #242724 100%);
+  --surprise: linear-gradient(180deg, #211f19 0%, #1b1d1b 100%);
+  --dialog: #1b1d1b;
+  --scrim: rgba(0, 0, 0, 0.64);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.24);
+  --shadow-raised: 0 12px 28px rgba(0, 0, 0, 0.4);
+  --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-accent: 0 14px 30px rgba(0, 0, 0, 0.45);
+}

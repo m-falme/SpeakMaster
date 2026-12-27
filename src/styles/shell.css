@@ -1,0 +1,264 @@
+/* Brand mark, top wayfinding bar, account menu, and notices */
+
+.brand {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--accent-primary);
+  color: var(--on-accent);
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  height: 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-bar);
+  backdrop-filter: blur(8px);
+}
+
+.top-bar-left {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+}
+
+.breadcrumb {
+  min-width: 0;
+  margin-left: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border-subtle);
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.breadcrumb ol {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.breadcrumb li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+
+.breadcrumb li:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb strong {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.breadcrumb a:hover {
+  color: var(--ink-primary);
+  text-decoration: underline;
+}
+
+.nav-tabs {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.nav-tab {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.nav-tab:hover {
+  color: var(--ink-primary);
+}
+
+.nav-tab[aria-current] {
+  background: var(--accent-primary-soft);
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.top-bar-right {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--accent-brass-border);
+  border-radius: 999px;
+  background: var(--accent-brass-soft);
+  color: var(--accent-brass);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  color: var(--ink-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+}
+
+/* Both labels are rendered, so the right one shows before React loads. */
+.when-dark,
+[data-theme="dark"] .when-daylight {
+  display: none;
+}
+
+[data-theme="dark"] .when-dark {
+  display: inline;
+}
+
+.account {
+  position: relative;
+}
+
+.avatar {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: var(--bg-canvas);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.account-panel {
+  position: absolute;
+  top: 44px;
+  right: 0;
+  display: grid;
+  width: 240px;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-raised);
+}
+
+.account-panel p {
+  overflow: hidden;
+  color: var(--ink-secondary);
+  font-size: 13px;
+  text-overflow: ellipsis;
+}
+
+.account-panel strong {
+  display: block;
+  color: var(--ink-primary);
+}
+
+.notice-region {
+  position: fixed;
+  right: 0;
+  bottom: 24px;
+  left: 0;
+  z-index: 60;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.notice {
+  display: flex;
+  max-width: 640px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 12px 12px 18px;
+  border: 1px solid var(--accent-brass-border);
+  border-radius: 14px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-raised);
+  font-weight: 500;
+  pointer-events: auto;
+}
+
+/* Pages for parts that belong to a later slice */
+
+.later {
+  display: grid;
+  max-width: 760px;
+  grid-template-columns: 180px 1fr;
+  gap: 36px;
+  align-items: center;
+  margin: 72px auto 0;
+  padding: 36px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.later-door {
+  height: 250px;
+  padding: 10px 10px 0;
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px 16px 6px 6px;
+  background: var(--door-frame);
+}
+
+.later-door span {
+  display: block;
+  height: 100%;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px 10px 0 0;
+  background:
+    linear-gradient(180deg, #c89b3c, #8a5a10) right 14px top 55% / 4px 34px no-repeat,
+    var(--bg-surface);
+}
+
+.later h1 {
+  margin: 8px 0 10px;
+  font-size: 34px;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.later p {
+  margin-bottom: 20px;
+  color: var(--ink-secondary);
+  font-size: 15px;
+}

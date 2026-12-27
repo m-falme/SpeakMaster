@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { DEFAULT_THEME, THEME_SCRIPT } from "@/lib/theme";
+import "@/styles/tokens.css";
+import "@/styles/base.css";
+import "@/styles/shell.css";
+import "@/styles/public.css";
+import "@/styles/lobby.css";
+import "@/styles/setup.css";
+
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
+const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+
+export const metadata: Metadata = {
+  title: { default: "SpeakMaster", template: "%s · SpeakMaster" },
+  description:
+    "Practise interviews, panels and defences, presentations, and boardroom meetings before you walk into them.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="en"
+      data-theme={DEFAULT_THEME}
+      className={`${fraunces.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>{children}</body>
+    </html>
+  );
+}
