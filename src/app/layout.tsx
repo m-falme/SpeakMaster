@@ -7,6 +7,7 @@ import "@/styles/shell.css";
 import "@/styles/public.css";
 import "@/styles/lobby.css";
 import "@/styles/setup.css";
+import "@/styles/session.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
 const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });

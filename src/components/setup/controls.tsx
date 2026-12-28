@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, type CSSProperties } from "react";
 import { Arrow } from "@/components/arrow";
 import { useNotice } from "@/components/notice";
-import { notBuiltYet, type LaterFeature } from "@/lib/later";
+import { notBuiltYet } from "@/lib/later";
 import { DIFFICULTIES, type Difficulty, type TimeLimit } from "@/lib/rooms";
 
 /** One titled group of controls on a setup screen. */
@@ -254,7 +254,7 @@ export function ActionBar({
   summary,
   ready,
   missing,
-  feature,
+  onEnter,
   onMissing,
 }: {
   back: { href: string; label: string };
@@ -262,14 +262,18 @@ export function ActionBar({
   /** False while the one required answer is still empty. */
   ready: boolean;
   missing: string;
-  feature: Extract<LaterFeature, "interviewRoom" | "otherRooms">;
+  /** Opens the mic check. Left out by rooms that are not built yet. */
+  onEnter?: () => void;
   onMissing: () => void;
 }) {
   const notify = useNotice();
 
   function checkMic() {
-    if (!ready) onMissing();
-    notify(ready ? notBuiltYet(feature) : missing);
+    if (!ready) {
+      onMissing();
+      notify(missing);
+    } else if (onEnter) onEnter();
+    else notify(notBuiltYet("otherRooms"));
   }
 
   return (

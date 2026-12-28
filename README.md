@@ -13,14 +13,24 @@ Built so far:
 - Daylight and Dark Studio themes
 - Email and password accounts, and Google sign-in, through Supabase, once its keys are added
 - CV, job description, and personal statement text kept in the browser with IndexedDB
+- One complete one-on-one interview: the mic and camera check, the door, a room with a labelled stand-in interviewer, the self-rating, the measured report, and transcript correction
 
-The mic check, practice rooms, speech measurement, coaching, daily drills, progress, and profile are not built yet. The app says so wherever they appear.
+The interviewer's voice and live follow-ups, the other practice rooms, coaching, daily drills, progress, and profile are not built yet. The app says so wherever they appear.
+
+## How an interview is measured
+
+- The Web Audio API reads the microphone in the browser. Speaking time, pauses, relative volume, and pitch come from the sound itself.
+- Whisper small writes the draft transcript in the browser. Its files are downloaded once from Hugging Face and kept in the browser's cache. If they cannot load, the sound is still measured and the user types the transcript.
+- Speaking rate, filler words, and word content come from the transcript, so correcting it recalculates them.
+- Raw audio and video are never stored or uploaded. Measurements, the transcript, and the self-rating are saved to the user's account. Without internet they wait in the browser and are saved when it returns.
+- Interviews need an account, a microphone, and a secure address (HTTPS or localhost).
 
 ## Stack
 
 - Next.js 16, React 19, and TypeScript in strict mode
 - Ordinary CSS
-- Supabase for accounts and profiles
+- Supabase for accounts, profiles, and practice sessions
+- Transformers.js and ONNX Runtime Web to run Whisper in the browser
 - ESLint for linting and Vitest for tests
 
 ## Getting started
@@ -37,7 +47,7 @@ Then open http://localhost:3000. Every screen can be browsed without any keys.
 ## Turning on accounts
 
 1. Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never commit `.env.local`.
-2. Run the SQL in `supabase/migrations/` on the Supabase project. It creates the `profiles` table, where each user can reach only their own row.
+2. Run the SQL files in `supabase/migrations/` on the Supabase project, in name order. They create the `profiles` and `practice_sessions` tables, where each user can reach only their own rows.
 3. In the Supabase Auth settings, set the site URL and allow `<site address>/auth/confirm` as a redirect address. Confirmation and password-reset emails use it.
 4. For Google sign-in, turn on the Google provider in Supabase and add the Google client ID and secret there, never in this app. In Google Cloud, allow `<Supabase project URL>/auth/v1/callback` as a redirect address. In Supabase, also allow `<site address>/auth/callback`.
 5. Restart `npm run dev`, or build again. These two values are fixed when the app is built.

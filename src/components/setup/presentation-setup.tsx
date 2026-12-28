@@ -196,7 +196,6 @@ export function PresentationSetup({ initialKind }: { initialKind: PresentationKi
 
       <ActionBar
         back={BACK}
-        feature="otherRooms"
         ready={Boolean(topic)}
         missing="Add your topic first."
         onMissing={() => setTried(true)}

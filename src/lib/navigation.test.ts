@@ -19,6 +19,7 @@ test("pickers and setups keep the Lobby highlighted", () => {
     expect(activeDestination(path)).toBe("/lobby");
   }
   expect(activeDestination("/learning-path/baseline")).toBe("/learning-path");
+  expect(activeDestination("/sessions/some-id")).toBe("/progress");
   expect(activeDestination("/lobbyist")).toBeNull();
 });
 
@@ -27,6 +28,11 @@ describe("breadcrumbs", () => {
     expect(labels("/lobby")).toEqual([]);
     expect(labels("/lobby/panels")).toEqual(["Lobby", "Panels & Defences"]);
     expect(labels("/setup/interview")).toEqual(["Lobby", "Interviews", "Setup"]);
+    expect(labels("/sessions/some-id")).toEqual([
+      "Lobby",
+      "One-on-One Interview",
+      "Session Report",
+    ]);
     expect(labels("/setup/panels/thesis")).toEqual([
       "Lobby",
       "Panels & Defences",
@@ -50,7 +56,6 @@ test("later parts name the slice agreed in the plan", () => {
     Object.entries(LATER).map(([feature, { slice }]) => [feature, slice]),
   );
   expect(slices).toEqual({
-    interviewRoom: 3,
     otherRooms: 6,
     voicePreview: 5,
     projects: 6,

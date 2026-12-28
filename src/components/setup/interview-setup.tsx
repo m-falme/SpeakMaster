@@ -1,9 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { useNotice } from "@/components/notice";
 import { PageHead } from "@/components/page-head";
-import { choiceFromProfile, fieldSummary } from "@/lib/fields";
+import { AfterInterview } from "@/components/session/after-interview";
+import {
+  InterviewSession,
+  type FinishedInterview,
+  type InterviewPlan,
+} from "@/components/session/interview-session";
+import { choiceFromProfile, fieldPath, fieldSummary } from "@/lib/fields";
+import { greetingFor } from "@/lib/greeting";
+import { prepareQuestions } from "@/lib/interview/questions";
+import { loadItem, scopeFor, type LocalItemKind } from "@/lib/local-items";
+import { MAX_FIELD_LENGTH } from "@/lib/profile";
 import { INTERVIEW_TIME, INTERVIEWERS, type Difficulty } from "@/lib/rooms";
+import type { SessionSettings } from "@/lib/sessions";
 import { cameraSummary, summaryLine } from "@/lib/summary";
 import { ActionBar, CameraPart, DifficultyPart, Part, TimePart } from "./controls";
 import { FieldPicker } from "./field-picker";
@@ -12,29 +24,90 @@ import { People } from "./people";
 
 const BACK = { href: "/lobby", label: "Back to Lobby" };
 
+const anyInterviewer = () => INTERVIEWERS[Math.floor(Math.random() * INTERVIEWERS.length)];
+
+/** Unreadable browser storage means no CV questions, not a blocked interview. */
+const savedText = (scope: string, kind: LocalItemKind) =>
+  loadItem(scope, kind).then(
+    (item) => item?.text,
+    () => null,
+  );
+
 export function InterviewSetup({
   scope,
   profileField,
+  retry = null,
 }: {
   scope: string;
   profileField: string | null;
+  /** The settings of an earlier session, when the user is trying it again. */
+  retry?: SessionSettings | null;
 }) {
-  const [interviewerId, setInterviewerId] = useState(INTERVIEWERS[0].id);
+  const notify = useNotice();
+  const [retryOf, setRetryOf] = useState(retry?.retryOf ?? null);
+  const [plan, setPlan] = useState<InterviewPlan | null>(null);
+  const [finished, setFinished] = useState<FinishedInterview | null>(null);
+  const [interviewerId, setInterviewerId] = useState(retry?.interviewerId ?? INTERVIEWERS[0].id);
   const [surprised, setSurprised] = useState(false);
   const [field, setField] = useState(() =>
-    choiceFromProfile(profileField, {
+    choiceFromProfile(retry?.field ?? profileField, {
       area: "Software Engineering",
       branch: "Backend Engineering",
       specialism: "",
     }),
   );
-  const [difficulty, setDifficulty] = useState<Difficulty>("Medium");
-  const [minutes, setMinutes] = useState(INTERVIEW_TIME.initial);
+  const [difficulty, setDifficulty] = useState<Difficulty>(retry?.difficulty ?? "Medium");
+  const [minutes, setMinutes] = useState(retry?.limitMinutes ?? INTERVIEW_TIME.initial);
   const [camera, setCamera] = useState(true);
   const [tried, setTried] = useState(false);
 
   const topic = fieldSummary(field);
   const interviewer = INTERVIEWERS.find(({ id }) => id === interviewerId);
+
+  async function enter() {
+    if (scope === scopeFor(null)) {
+      notify("Log in or create an account first, so your interview can be saved to it.");
+      return;
+    }
+    const [cv, jobDescription] = await Promise.all([
+      savedText(scope, "cv"),
+      savedText(scope, "job-description"),
+    ]);
+    const chosen = surprised
+      ? anyInterviewer()
+      : (interviewer ?? INTERVIEWERS[0]);
+    const path = fieldPath(field).slice(0, MAX_FIELD_LENGTH);
+
+    setPlan({
+      topic,
+      interviewer: chosen,
+      camera,
+      questions: prepareQuestions({
+        field: topic,
+        fieldPath: path,
+        difficulty,
+        greeting: greetingFor(new Date().getHours()),
+        cv,
+        jobDescription,
+      }),
+      settings: {
+        retryOf,
+        field: path,
+        interviewerId: chosen.id,
+        difficulty,
+        limitMinutes: minutes,
+      },
+    });
+  }
+
+  /** Repeats an interview that has not reached the account yet. */
+  function repeat(sessionId: string) {
+    setRetryOf(sessionId);
+    setPlan(null);
+    setFinished(null);
+  }
+
+  if (finished) return <AfterInterview scope={scope} finished={finished} onRetry={repeat} />;
 
   return (
     <div className="setup">
@@ -119,7 +192,7 @@ export function InterviewSetup({
 
       <ActionBar
         back={BACK}
-        feature="interviewRoom"
+        onEnter={enter}
         ready={Boolean(topic)}
         missing="Add your field or topic first."
         onMissing={() => setTried(true)}
@@ -132,6 +205,10 @@ export function InterviewSetup({
           cameraSummary(camera),
         ])}
       />
+
+      {plan && (
+        <InterviewSession plan={plan} onCancel={() => setPlan(null)} onFinish={setFinished} />
+      )}
     </div>
   );
 }

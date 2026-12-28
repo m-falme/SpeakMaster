@@ -288,7 +288,6 @@ export function PanelSetup({
 
       <ActionBar
         back={BACK}
-        feature="otherRooms"
         ready={Boolean(topic)}
         missing={format === "custom" ? "Describe your panel first." : "Add your field or topic first."}
         onMissing={() => setTried(true)}

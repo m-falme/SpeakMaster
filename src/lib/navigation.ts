@@ -12,9 +12,10 @@ export type Crumb = { label: string; href?: string; strong?: boolean };
 
 const LOBBY: Crumb = { label: "Lobby", href: "/lobby" };
 
-/** Pickers and room setups all sit behind the Lobby in the top bar. */
+/** Pickers and room setups sit behind the Lobby, and reports behind Progress. */
 export function activeDestination(pathname: string): string | null {
   if (isUnder(pathname, "/setup")) return "/lobby";
+  if (isUnder(pathname, "/sessions")) return "/progress";
   return DESTINATIONS.find(({ href }) => isUnder(pathname, href))?.href ?? null;
 }
 
@@ -25,6 +26,14 @@ export function crumbsFor(pathname: string): Crumb[] {
     if (group === "panels") return [LOBBY, { label: "Panels & Defences", strong: true }];
     if (group === "presentations") return [LOBBY, { label: "Presentations", strong: true }];
     if (group === "boardroom") return [LOBBY, { label: "Boardroom", strong: true }];
+  }
+
+  if (area === "sessions" && group) {
+    return [
+      LOBBY,
+      { label: "One-on-One Interview", href: "/setup/interview" },
+      { label: "Session Report", strong: true },
+    ];
   }
 
   if (area === "setup") {

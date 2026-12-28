@@ -182,7 +182,6 @@ export function BoardroomSetup({ role }: { role: BoardRole }) {
 
       <ActionBar
         back={BACK}
-        feature="otherRooms"
         ready={ready}
         missing="Add your meeting topic first."
         onMissing={() => setTried(true)}

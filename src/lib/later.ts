@@ -4,7 +4,6 @@
  * screen is always the same one.
  */
 export const LATER = {
-  interviewRoom: { what: "The mic check and the interview room are", slice: 3 },
   otherRooms: { what: "The mic check and this practice room are", slice: 6 },
   voicePreview: { what: "Voice previews are", slice: 5 },
   projects: { what: "Saving and editing projects is", slice: 6 },

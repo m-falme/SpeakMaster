@@ -1,3 +1,5 @@
+import { localStore } from "./local-store";
+
 /**
  * Text that stays in this browser: CV, job description, and personal statement.
  * It is kept in IndexedDB, separated by account, and never sent to Supabase.
@@ -16,9 +18,7 @@ export type LocalItem = {
 
 export const MAX_TEXT_LENGTH = 100_000;
 
-const DB_NAME = "speakmaster-local";
-const DB_VERSION = 1;
-const STORE = "items";
+const run = localStore("speakmaster-local", "items");
 
 /** Signed-in accounts never share items with each other or with a guest. */
 export function scopeFor(userId: string | null | undefined): string {
@@ -68,37 +68,4 @@ export async function loadItem(scope: string, kind: LocalItemKind): Promise<Loca
 
 export async function removeItem(scope: string, kind: LocalItemKind): Promise<void> {
   await run("readwrite", (store) => store.delete(itemKey(scope, kind)));
-}
-
-function openDatabase(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = () => {
-      const store = request.result.createObjectStore(STORE, { keyPath: "key" });
-      // Lets account deletion clear one account's items in slice 8.
-      store.createIndex("scope", "scope");
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error("Browser storage is busy in another tab."));
-  });
-}
-
-/** Resolves when the transaction commits, so "saved" means it is on disk. */
-async function run<T>(
-  mode: IDBTransactionMode,
-  action: (store: IDBObjectStore) => IDBRequest<T>,
-): Promise<T> {
-  const database = await openDatabase();
-  try {
-    return await new Promise<T>((resolve, reject) => {
-      const transaction = database.transaction(STORE, mode);
-      const request = action(transaction.objectStore(STORE));
-      transaction.oncomplete = () => resolve(request.result);
-      transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(transaction.error);
-    });
-  } finally {
-    database.close();
-  }
 }

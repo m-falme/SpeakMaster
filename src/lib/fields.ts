@@ -50,6 +50,11 @@ export function fieldSummary(choice: FieldChoice): string {
   return choice.path.specialism || choice.path.branch || choice.path.area;
 }
 
+/** Every chosen level as one line, or the typed text. */
+export function fieldPath(choice: FieldChoice): string {
+  return choice.mode === "type" ? choice.text.trim() : pathParts(choice.path).join(ARROW);
+}
+
 /** Turns a saved profile field back into a choice for a setup screen. */
 export function choiceFromProfile(
   saved: string | null | undefined,
