@@ -1,3 +1,4 @@
+import { cleanCoaching, type Coaching } from "./coaching";
 import { MAX_FIELD_LENGTH } from "./profile";
 import { DIFFICULTIES, INTERVIEW_TIME, INTERVIEWERS, type Difficulty } from "./rooms";
 import type { AudioMeasures } from "./speech/signal";
@@ -9,6 +10,8 @@ export type TranscriptLine = {
   who: "interviewer" | "you";
   /** Empty when speech was heard but could not be written down. */
   text: string;
+  /** Written by hand without being spoken, so it is not part of the speech. */
+  typed?: true;
 };
 
 export type PracticeSession = {
@@ -30,6 +33,8 @@ export type PracticeSession = {
   selfRating: number;
   reflection: string | null;
   correctedAt: string | null;
+  /** Null until it is written, and again after a correction. */
+  coaching: Coaching | null;
 };
 
 /** What is chosen on the setup screen, and repeated by a retry. */
@@ -54,7 +59,7 @@ export function newSession(
   >,
   rating: Pick<PracticeSession, "selfRating" | "reflection">,
 ): PracticeSession {
-  return { id: crypto.randomUUID(), ...settings, ...finished, ...rating, correctedAt: null };
+  return { id: crypto.randomUUID(), ...settings, ...finished, ...rating, correctedAt: null, coaching: null };
 }
 
 /** The same choices again, pointing back at the session being repeated. */
@@ -74,7 +79,9 @@ export function wordMeasuresOf({
   transcript,
   audio,
 }: Pick<PracticeSession, "transcript" | "audio">): WordMeasures | null {
-  const spoken = transcript.filter(({ who }) => who === "you").map(({ text }) => text);
+  const spoken = transcript
+    .filter(({ who, typed }) => who === "you" && !typed)
+    .map(({ text }) => text);
   if (spoken.some((text) => !text.trim())) return null;
   return measureWords(spoken, audio.speakingMs);
 }
@@ -171,6 +178,8 @@ export function cleanSession(input: unknown): PracticeSession | null {
     selfRating: from.selfRating,
     reflection: reflection || null,
     correctedAt: from.correctedAt,
+    // Coaching is only ever written on the server.
+    coaching: null,
   };
 }
 
@@ -190,7 +199,12 @@ function cleanTranscript(input: unknown): TranscriptLine[] | null {
       return null;
     }
     length += line.text.length;
-    lines.push({ atMs: line.atMs, who: line.who, text: line.text });
+    lines.push({
+      atMs: line.atMs,
+      who: line.who,
+      text: line.text,
+      ...(line.typed === true && { typed: true }),
+    });
   }
   return length <= MAX_TRANSCRIPT_LENGTH ? lines : null;
 }
@@ -206,7 +220,7 @@ export function wordColumns(session: Pick<PracticeSession, "transcript" | "audio
   };
 }
 
-/** One row of `practice_sessions`, without the word columns. */
+/** One row of `practice_sessions`, without the word columns and the coaching. */
 export type SessionRow = {
   id: string;
   retry_of: string | null;
@@ -260,7 +274,7 @@ export function toRow(session: PracticeSession): SessionRow {
   };
 }
 
-export function fromRow(row: SessionRow): PracticeSession {
+export function fromRow(row: SessionRow & { coaching?: unknown }): PracticeSession {
   return {
     id: row.id,
     retryOf: row.retry_of,
@@ -286,6 +300,7 @@ export function fromRow(row: SessionRow): PracticeSession {
     selfRating: row.self_rating,
     reflection: row.reflection,
     correctedAt: row.corrected_at,
+    coaching: cleanCoaching(row.coaching),
   };
 }
 

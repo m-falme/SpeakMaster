@@ -13,9 +13,9 @@ Built so far:
 - Daylight and Dark Studio themes
 - Email and password accounts, and Google sign-in, through Supabase, once its keys are added
 - CV, job description, and personal statement text kept in the browser with IndexedDB
-- One complete one-on-one interview: the mic and camera check, the door, a room with a labelled stand-in interviewer, the self-rating, the measured report with its Practice Estimate, and transcript correction
+- One complete one-on-one interview: the mic and camera check, the door, a room with a labelled stand-in interviewer who follows up on answers in text, the self-rating, the measured report with its Practice Estimate and coaching, and transcript correction
 
-The interviewer's voice and live follow-ups, the other practice rooms, coaching, daily drills, progress, and profile are not built yet. The app says so wherever they appear.
+The interviewer's voice, the other practice rooms, daily drills, progress, and profile are not built yet. The app says so wherever they appear.
 
 ## How an interview is measured
 
@@ -23,6 +23,9 @@ The interviewer's voice and live follow-ups, the other practice rooms, coaching,
 - Whisper small writes the draft transcript in the browser. Its files are downloaded once from Hugging Face and kept in the browser's cache. If they cannot load, the sound is still measured and the user types the transcript.
 - Speaking rate, filler words, and word content come from the transcript, so correcting it recalculates them.
 - The Practice Estimate is a number from 0 to 100 that the code calculates from speaking rate (30%), filler words (30%), pauses (20%), and time used (20%). It is guidance, not a grade, and no AI model is involved. Without a complete transcript it is not shown. The formula is in `src/lib/practice-estimate.ts`.
+- Live follow-ups and coaching are written by AI models through OpenRouter, called only from the server. The measurements are worked out first and given to the model as facts. Its answer is thrown away if it uses other numbers, quotes words that were not said, or names an emotion.
+- Without an OpenRouter key, or when no model answers, the interview uses its prepared questions and the coaching comes from fixed rules. The screen says so.
+- Coaching is saved with the session and written again only after the transcript is corrected. The CV and job description may be sent for follow-ups during that session, but are never saved to the account.
 - Raw audio and video are never stored or uploaded. Measurements, the transcript, and the self-rating are saved to the user's account. Without internet they wait in the browser and are saved when it returns.
 - Interviews need an account, a microphone, and a secure address (HTTPS or localhost).
 

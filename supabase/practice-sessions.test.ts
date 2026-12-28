@@ -27,6 +27,7 @@ beforeAll(async () => {
   `);
   await db.exec(migration("20261227000000_create_profiles"));
   await db.exec(migration("20261227180000_create_practice_sessions"));
+  await db.exec(migration("20261228180000_add_session_coaching"));
 }, 60_000);
 
 afterAll(() => db.close());
@@ -110,6 +111,21 @@ test("the words can be corrected, but not the sound measures or the rating", asy
     await expect(change(locked)).rejects.toThrow(/permission denied/);
   }
   await expect(change(`user_id = '${BEN}'`)).rejects.toThrow(/permission denied/);
+});
+
+test("coaching is kept with the session, and only its owner can change it", async () => {
+  const { id } = await save(ANA);
+  const coach = (who: string, value: string) =>
+    as(who, "update practice_sessions set coaching = $1 where id = $2", [value, id]);
+
+  const coaching = { source: "rules", summary: "Slow down.", strengths: [], fixes: [] };
+  expect((await coach(BEN, JSON.stringify(coaching))).affectedRows).toBe(0);
+  expect((await coach(ANA, JSON.stringify(coaching))).affectedRows).toBe(1);
+  const read = (who: string) =>
+    as(who, "select coaching from practice_sessions where id = $1", [id]);
+  expect((await read(ANA)).rows).toEqual([{ coaching }]);
+  expect((await read(BEN)).rows).toEqual([]);
+  await expect(coach(ANA, '"text"')).rejects.toThrow(/check constraint/);
 });
 
 test("a retry can only point to the same person's session", async () => {

@@ -41,7 +41,7 @@ export default function PrivacyPage() {
           <li>Your field, career stage, and preferred room, if you choose them.</li>
           <li>
             Each interview you finish now saves its session measurements, transcript, your
-            self-rating, and your one-line reflection if you write one.
+            self-rating, your one-line reflection if you write one, and the coaching on its report.
           </li>
         </ul>
         <p>Each account can read only its own records.</p>
@@ -60,10 +60,10 @@ export default function PrivacyPage() {
 
         <h2 className="display">What is sent for coaching</h2>
         <p>
-          When coaching opens, the text needed for a session is sent through our server to
-          OpenRouter, which passes it to an AI model. That can include your transcript, and your CV,
-          job description, or project text if you added it for that session. Audio and video are not
-          sent. No coaching requests are made yet.
+          During an interview and for its report, the text needed for that session is sent through
+          our server to OpenRouter, which passes it to an AI model. That can include your
+          transcript, and your CV or job description if you added it for that session. Audio and
+          video are not sent.
         </p>
 
         <h2 className="display">Cookies</h2>

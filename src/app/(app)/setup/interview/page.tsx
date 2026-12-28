@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { InterviewSetup } from "@/components/setup/interview-setup";
+import { hasLiveAi } from "@/lib/ai/openrouter";
 import { scopeFor } from "@/lib/local-items";
 import { getSession } from "@/lib/session-data";
 import { retrySettings } from "@/lib/sessions";
@@ -18,6 +19,7 @@ export default async function InterviewSetupPage({ searchParams }: PageProps<"/s
     <InterviewSetup
       scope={scopeFor(viewer?.id)}
       profileField={profileField}
+      hasLiveAi={hasLiveAi()}
       retry={earlier && retrySettings(earlier)}
     />
   );

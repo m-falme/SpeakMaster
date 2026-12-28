@@ -123,6 +123,7 @@ describe("correcting the transcript", () => {
     const [, update] = calls;
     expect(update.method).toBe("PATCH");
     expect(Object.keys(update.body).sort()).toEqual([
+      "coaching",
       "corrected_at",
       "filler_count",
       "fillers_per_minute",
@@ -131,6 +132,8 @@ describe("correcting the transcript", () => {
       "words_per_minute",
     ]);
     expect(update.body).toMatchObject({ word_count: 4, words_per_minute: 8, filler_count: 0 });
+    // The old coaching was about the old words.
+    expect(update.body.coaching).toBeNull();
     if (result.saved) expect(result.session.audio).toEqual(session.audio);
   });
 

@@ -73,12 +73,15 @@ export async function correctTranscript(id: string, input: unknown): Promise<Cor
     ...before,
     transcript: applyCorrections(before.transcript, corrections),
     correctedAt: new Date().toISOString(),
+    // The old coaching was about the old words. The report asks for it again.
+    coaching: null,
   };
   const { data: changed, error } = await supabase
     .from("practice_sessions")
     .update({
       transcript: session.transcript,
       corrected_at: session.correctedAt,
+      coaching: null,
       ...wordColumns(session),
     })
     .eq("id", id)

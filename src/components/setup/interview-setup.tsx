@@ -11,6 +11,7 @@ import {
 } from "@/components/session/interview-session";
 import { choiceFromProfile, fieldPath, fieldSummary } from "@/lib/fields";
 import { greetingFor } from "@/lib/greeting";
+import { liveInterviewer } from "@/lib/interview/live";
 import { prepareQuestions } from "@/lib/interview/questions";
 import { loadItem, scopeFor, type LocalItemKind } from "@/lib/local-items";
 import { MAX_FIELD_LENGTH } from "@/lib/profile";
@@ -36,10 +37,12 @@ const savedText = (scope: string, kind: LocalItemKind) =>
 export function InterviewSetup({
   scope,
   profileField,
+  hasLiveAi,
   retry = null,
 }: {
   scope: string;
   profileField: string | null;
+  hasLiveAi: boolean;
   /** The settings of an earlier session, when the user is trying it again. */
   retry?: SessionSettings | null;
 }) {
@@ -90,6 +93,15 @@ export function InterviewSetup({
         cv,
         jobDescription,
       }),
+      live: hasLiveAi
+        ? liveInterviewer({
+            interviewerId: chosen.id,
+            field: path,
+            difficulty,
+            cv: cv ?? null,
+            jobDescription: jobDescription ?? null,
+          })
+        : null,
       settings: {
         retryOf,
         field: path,

@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useRef, useState, useSyncExternalStore } from "react";
 import { Arrow } from "@/components/arrow";
 import { Photo } from "@/components/photo";
 import type { Interview, InterviewView } from "@/lib/interview/engine";
 import { portraitOf } from "@/lib/rooms";
-import { clockTime } from "@/lib/sessions";
+import { clockTime, MAX_LINE_LENGTH } from "@/lib/sessions";
 import type { InterviewPlan } from "./interview-session";
 import { Office } from "./office";
 import { SelfView } from "./self-view";
@@ -44,6 +44,16 @@ export function InterviewRoom({
     const timer = setInterval(interview.refresh, 100);
     return () => clearInterval(timer);
   }, [interview]);
+
+  // The interviewer has closed the interview, so it ends once that is read.
+  const end = useEffectEvent(onEnd);
+  const { over } = view;
+  const readingMs = Math.min(25_000, Math.max(5_000, view.question.text.split(" ").length * 380));
+  useEffect(() => {
+    if (!over || leaving) return;
+    const timer = setTimeout(end, readingMs);
+    return () => clearTimeout(timer);
+  }, [over, leaving, readingMs]);
 
   // Time without a microphone, or spent deciding to leave, is not practice.
   useEffect(() => {
@@ -84,8 +94,7 @@ export function InterviewRoom({
         <span className="stand-in">Stand-in interviewer</span>
       </div>
       <p className="stand-in-note">
-        {firstName} is a stand-in for now. Prepared questions are shown as text. There is no voice
-        and no live reply yet.
+        {firstName} is a stand-in for now, shown as text with no voice yet. {liveNote(view)}
       </p>
 
       {camera.stream && (
@@ -97,7 +106,7 @@ export function InterviewRoom({
       )}
 
       <div className="room-dock">
-        {!micWorking && (
+        {!micWorking && !over && (
           <div className="room-alert" role="alert">
             <span>
               {mic.status === "asking"
@@ -117,14 +126,19 @@ export function InterviewRoom({
 
         <div className="captions">
           <p className="caption-question" aria-live="polite">
-            <strong>{interviewer.name}</strong> “{view.question.text}”
+            <strong>{interviewer.name}</strong>
+            {view.kind === "follow-up" && <span className="follow-up">✦ Follow-up</span>} “
+            {view.question.text}”
           </p>
           <div className="caption-answer">
             <p>
               <strong>You</strong> {view.draft ? `“${view.draft}”` : answerHint(view)}
             </p>
           </div>
-          <p className="caption-draft">{draftNote(view)}</p>
+          {!over && <WriteAnswer interview={interview} paused={view.paused} />}
+          <p className="caption-draft" role="status">
+            {view.thinking ? `${firstName} has heard your answer. The next line is on its way.` : draftNote(view)}
+          </p>
         </div>
 
         <div className="controls">
@@ -132,7 +146,7 @@ export function InterviewRoom({
             <Clock remainingMs={view.remainingMs} />
           </div>
           <div className="controls-centre">
-            {view.paused ? (
+            {over ? null : view.paused ? (
               <button
                 type="button"
                 className="hud-btn"
@@ -146,7 +160,7 @@ export function InterviewRoom({
                 <span aria-hidden="true">❚❚</span> Pause
               </button>
             )}
-            {!view.isClosing && (
+            {!view.isClosing && !over && (
               <button
                 type="button"
                 className="hud-btn hud-next"
@@ -202,15 +216,89 @@ function Clock({ remainingMs }: { remainingMs: number }) {
   );
 }
 
-function answerHint({ paused, answering, isClosing }: InterviewView): string {
+/** Says plainly which parts of the conversation are live right now. */
+function liveNote({ live, transcriber }: InterviewView): string {
+  if (live === "off") {
+    return "Live follow-ups are unavailable, so only prepared questions are asked.";
+  }
+  if (live === "failed") {
+    return "Live follow-ups are unavailable right now, so prepared questions are asked instead.";
+  }
+  return {
+    loading: "Live follow-ups start once the speech model is ready. Until then, questions are prepared.",
+    ready: "Some questions are prepared. Follow-ups are written by AI from what you say.",
+    failed: "Your speech cannot be written down, so live follow-ups need a written answer.",
+  }[transcriber.status];
+}
+
+/** For an answer that is easier to write, or a "pass" that was not heard. */
+function WriteAnswer({ interview, paused }: { interview: Interview; paused: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+
+  // The interviewer waits only while something is being written.
+  const isWriting = open && text.trim() !== "";
+  useEffect(() => {
+    interview.setWriting(isWriting);
+    return () => interview.setWriting(false);
+  }, [interview, isWriting]);
+
+  if (!open) {
+    return (
+      <button type="button" className="write-open" onClick={() => setOpen(true)}>
+        Write instead
+      </button>
+    );
+  }
+  return (
+    <form
+      className="write-answer"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (!isWriting) return;
+        interview.setWriting(false);
+        interview.write(text);
+        setText("");
+        setOpen(false);
+      }}
+    >
+      <input
+        type="text"
+        aria-label="Write your answer"
+        placeholder="Write your answer, or pass"
+        maxLength={MAX_LINE_LENGTH}
+        value={text}
+        autoFocus
+        onChange={(event) => setText(event.target.value)}
+      />
+      <button type="submit" className="hud-btn hud-small" disabled={!isWriting || paused}>
+        Send
+      </button>
+      <button
+        type="button"
+        className="hud-btn hud-small"
+        onClick={() => {
+          setText("");
+          setOpen(false);
+        }}
+      >
+        Cancel
+      </button>
+    </form>
+  );
+}
+
+function answerHint({ paused, answering, isClosing, over }: InterviewView): string {
+  if (over) return "The interview is over. Your self-rating is next.";
   if (paused) return "Paused. The clock and the measurements have stopped.";
   if (answering) return "…";
   return isClosing
-    ? "Say the question you would ask, then choose End Session."
-    : "Answer out loud when you are ready.";
+    ? "Ask your question, or say that you have none."
+    : "Answer out loud when you are ready, or say “pass”.";
 }
 
-function draftNote({ nearEnd, remainingMs, transcriber }: InterviewView): string {
+function draftNote({ nearEnd, over, remainingMs, transcriber }: InterviewView): string {
+  if (over) return "The clock and the measurements have stopped.";
   const draft = {
     loading: `Speech model ${Math.floor(transcriber.progress * 100)}% downloaded · Your words appear here once it is ready`,
     ready: "Live captions on · Draft transcript saved after session, editable",

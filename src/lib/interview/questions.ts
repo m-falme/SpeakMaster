@@ -1,9 +1,9 @@
 import type { Difficulty } from "@/lib/rooms";
 
 /**
- * The stand-in interviewer's prepared questions. Nothing is generated: field
- * questions are chosen by simple rules, and CV or job description questions
- * quote one line of the user's own text.
+ * The interviewer's prepared questions, the backbone of every interview. No AI
+ * writes them: field questions are chosen by simple rules, and CV or job
+ * description questions quote one line of the user's own text.
  */
 export type Question = {
   text: string;
@@ -143,6 +143,11 @@ export function prepareQuestions({
 }
 
 const CONTACT = /@|https?:|www\.|\.com|\.ke\b|\+?\d[\d\s()-]{6,}|\bp\.?\s?o\.?\s+box\b/i;
+
+/** Takes out emails, links, and phone numbers before text goes to the coaching service. */
+export const withoutContacts = (text: string): string =>
+  text.replace(/\S+@\S+|https?:\S+|www\.\S+|\+?(?:\d[\s()-]?){9,}/gi, " ");
+
 /** Work described with a doing word makes a better question than a heading. */
 const DOING =
   /\b(?:built|build|led|lead|manag|develop|design|creat|maintain|integrat|test|support|teach|taught|train|organi[sz]|analy[sz]|improv|deliver|work|write|wrote|research|coordinat|sell|sold|plan|run|ran|experience|responsible)\w*/i;

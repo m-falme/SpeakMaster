@@ -12,6 +12,7 @@ import {
 } from "@/lib/held-sessions";
 import { ESTIMATE_WEIGHTS, practiceEstimate } from "@/lib/practice-estimate";
 import { INTERVIEWERS } from "@/lib/rooms";
+import { ruleCoaching } from "@/lib/rule-coaching";
 import {
   applyCorrections,
   clockTime,
@@ -21,6 +22,8 @@ import {
   type Corrections,
   type PracticeSession,
 } from "@/lib/sessions";
+import { CoachingPoints, CoachingSummary } from "./coaching";
+import { requestCoaching } from "./request-coaching";
 import { TranscriptEditor } from "./transcript-editor";
 
 const neverChanges = () => () => {};
@@ -48,6 +51,25 @@ export function SessionReport({
   const [open, setOpen] = useState(false);
 
   useEffect(() => onSessionSaved(initial.id, () => setWaiting(null)), [initial.id]);
+
+  // Coaching is written once a session has reached the account, and after a correction.
+  const { id, correctedAt } = session;
+  const wanted = !waiting && !session.coaching;
+  useEffect(() => {
+    if (!wanted) return;
+    let current = true;
+    void requestCoaching(id, correctedAt).then((written) => {
+      if (!current) return;
+      setSession((now) =>
+        now.correctedAt === correctedAt ? { ...now, coaching: written ?? ruleCoaching(now) } : now,
+      );
+    });
+    return () => {
+      current = false;
+    };
+  }, [wanted, id, correctedAt]);
+  // The rules need no connection, so an unsaved session is coached by them.
+  const coaching = session.coaching ?? (waiting ? ruleCoaching(session) : null);
 
   const { audio } = session;
   const words = wordMeasuresOf(session);
@@ -83,6 +105,7 @@ export function SessionReport({
       ...session,
       transcript: applyCorrections(session.transcript, corrections),
       correctedAt: new Date().toISOString(),
+      coaching: null,
     };
     const held = await holdSession(scope, corrected).then(
       () => true,
@@ -193,20 +216,20 @@ export function SessionReport({
               <ScoreBar you={session.selfRating} estimate={estimate} />
             </div>
             <div className="rating-notes">
-              <span className="badge badge-measured">Measured in Your Browser</span>
+              <CoachingSummary coaching={coaching} refreshed={session.correctedAt !== null} />
               {session.reflection && (
                 <p>
                   <b>Your reflection:</b> “{session.reflection}”
                 </p>
               )}
-              <p>
+              <p className="fine">
                 {estimate === null
-                  ? "The word-based measures are unavailable, so there is no Practice Estimate. The measurements from your microphone are below."
+                  ? "The word-based measures are unavailable, so there is no Practice Estimate and no feedback on your words. The measurements from your microphone are below."
                   : `Your Practice Estimate is calculated from your speaking rate (${ESTIMATE_WEIGHTS.rate}%), filler words (${ESTIMATE_WEIGHTS.fillers}%), pauses (${ESTIMATE_WEIGHTS.pauses}%), and time used (${ESTIMATE_WEIGHTS.time}%).`}
               </p>
               <p className="fine">
                 {session.recognized
-                  ? "The transcript was written automatically, so it may have mistakes. Edit it below to recalculate the word measurements."
+                  ? "The transcript was written automatically, so it may have mistakes. Edit it below to recalculate the word measurements and the coaching."
                   : words
                     ? "Speech recognition was unavailable, so the word measurements come from the words you typed."
                     : "Speech recognition was unavailable, so parts of your speech were not written. Type them below to get the word measurements."}
@@ -256,6 +279,8 @@ export function SessionReport({
                 : `Within your ${session.limitMinutes} min limit`}
             </Tile>
           </section>
+
+          <CoachingPoints coaching={coaching} />
         </>
       )}
 

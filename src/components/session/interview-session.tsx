@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Interview, type InterviewResult } from "@/lib/interview/engine";
+import type { LiveInterviewer } from "@/lib/interview/live";
 import type { Question } from "@/lib/interview/questions";
 import type { Person } from "@/lib/rooms";
 import type { SessionSettings } from "@/lib/sessions";
@@ -19,6 +20,8 @@ export type InterviewPlan = {
   interviewer: Person;
   camera: boolean;
   questions: readonly Question[];
+  /** Null when no live AI is set up, so only the prepared questions are asked. */
+  live: LiveInterviewer | null;
   settings: SessionSettings;
 };
 
@@ -69,6 +72,7 @@ export function InterviewSession({
       plan.questions,
       plan.settings.limitMinutes * 60_000,
       new WhisperRecognizer(),
+      plan.live,
     );
     unfinished.current = created;
     setInterview(created);

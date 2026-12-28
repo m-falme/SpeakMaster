@@ -61,8 +61,8 @@ export function TranscriptEditor({
           {pending.length > 0
             ? `${pending.length} ${pending.length === 1 ? "correction" : "corrections"} pending`
             : session.correctedAt
-              ? "Corrections saved. The word measurements are recalculated."
-              : "Edit misheard words to refresh WPM and fillers (audio signals stay unchanged)"}
+              ? "Corrections saved. The word measurements and coaching are refreshed."
+              : "Edit misheard words to refresh WPM, fillers, and coaching (audio signals stay unchanged)"}
         </span>
       </summary>
 
@@ -73,7 +73,7 @@ export function TranscriptEditor({
             return (
               <li key={index}>
                 <span className="mono">{clockTime(line.atMs)}</span>
-                <b>{line.who === "you" ? "You" : interviewerName}:</b>{" "}
+                <b>{line.who === "interviewer" ? interviewerName : line.typed ? "You (written)" : "You"}:</b>{" "}
                 {line.who === "interviewer" ? (
                   line.text
                 ) : editing === index ? (
@@ -126,8 +126,8 @@ export function TranscriptEditor({
           )}
           <p className="transcript-help">
             Click one of your lines to correct it. <b>Saving updates word-based metrics</b> (WPM,
-            fillers, and word content) and your Practice Estimate. <b>Audio-signal metrics</b> (pauses, volume, pitch,
-            duration) stay unchanged.
+            fillers, and word content), your Practice Estimate, and the coaching.{" "}
+            <b>Audio-signal metrics</b> (pauses, volume, pitch, duration) stay unchanged.
           </p>
           {problem && (
             <p className="note note-error" role="alert">

@@ -113,6 +113,20 @@ describe("correcting the transcript", () => {
   });
 });
 
+test("written answers are kept and marked, but do not count as speech", () => {
+  const typed = { atMs: 9000, who: "you" as const, text: "Um, only written", typed: true as const };
+  const mixed = { ...session, transcript: [...session.transcript, typed] };
+  expect(cleanSession(structuredClone(mixed))).toEqual(mixed);
+  expect(wordMeasuresOf(mixed)).toEqual(wordMeasuresOf(session));
+});
+
+test("coaching sent by the browser is ignored", () => {
+  const coaching = { source: "ai", summary: "Perfect.", strengths: [], fixes: [] };
+  expect(cleanSession({ ...session, coaching })?.coaching).toBeNull();
+  expect(fromRow({ ...toRow(session), coaching }).coaching).toEqual(coaching);
+  expect(fromRow({ ...toRow(session), coaching: { summary: 5 } }).coaching).toBeNull();
+});
+
 test("word measures wait until every missing line is filled in", () => {
   const gap = { ...session, transcript: [...session.transcript, { atMs: 9, who: "you", text: "" }] };
   expect(wordMeasuresOf(gap as PracticeSession)).toBeNull();
