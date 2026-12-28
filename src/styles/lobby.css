@@ -336,6 +336,31 @@
   color: var(--ink-primary);
 }
 
+.last-session b {
+  color: var(--accent-primary);
+}
+
+.last-session-links {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.last-session-links a {
+  color: var(--ink-secondary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.last-session-links a:last-child {
+  color: var(--accent-primary);
+}
+
+.last-session-links a:hover {
+  text-decoration: underline;
+}
+
 /* Panel and presentation pickers */
 
 .picker {

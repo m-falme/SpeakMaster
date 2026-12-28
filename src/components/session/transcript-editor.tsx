@@ -126,7 +126,7 @@ export function TranscriptEditor({
           )}
           <p className="transcript-help">
             Click one of your lines to correct it. <b>Saving updates word-based metrics</b> (WPM,
-            fillers, and word content). <b>Audio-signal metrics</b> (pauses, volume, pitch,
+            fillers, and word content) and your Practice Estimate. <b>Audio-signal metrics</b> (pauses, volume, pitch,
             duration) stay unchanged.
           </p>
           {problem && (

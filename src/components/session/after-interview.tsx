@@ -143,7 +143,7 @@ export function AfterInterview({
       >
         {step === "rating" ? (
           <>
-            See My Report <Arrow />
+            Reveal Practice Estimate <Arrow />
           </>
         ) : step === "writing" ? (
           "Finishing your transcript…"
@@ -165,8 +165,8 @@ export function AfterInterview({
         </div>
       ) : (
         <p className="gate-locked">
-          <span aria-hidden="true">🔒</span> Your measured results stay hidden until you rate
-          yourself.
+          <span aria-hidden="true">🔒</span> Your Practice Estimate and coaching stay hidden
+          until you rate yourself.
         </p>
       )}
     </section>

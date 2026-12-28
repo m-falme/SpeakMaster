@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         </Link>
       </header>
       <main className="policy">
-        <p className="eyebrow">Last updated 27 December 2026</p>
+        <p className="eyebrow">Last updated 28 December 2026</p>
         <h1 className="display">Privacy Policy</h1>
         <p>
           SpeakMaster is a final-year project at Multimedia University of Kenya. This page says, in
@@ -25,9 +25,9 @@ export default function PrivacyPage() {
 
         <h2 className="display">What is never stored</h2>
         <p>
-          <strong>Raw audio and video are never stored or uploaded.</strong> When the practice rooms
-          open, your microphone and optional camera are processed inside your browser. SpeakMaster
-          does not judge your emotions.
+          <strong>Raw audio and video are never stored or uploaded.</strong> Your microphone and
+          optional camera are processed inside your browser. SpeakMaster does not judge your
+          emotions.
         </p>
 
         <h2 className="display">What is kept in your account</h2>
@@ -40,8 +40,8 @@ export default function PrivacyPage() {
           </li>
           <li>Your field, career stage, and preferred room, if you choose them.</li>
           <li>
-            When the practice rooms open: your session measurements, transcripts, self-ratings, and
-            coaching feedback.
+            Each interview you finish now saves its session measurements, transcript, your
+            self-rating, and your one-line reflection if you write one.
           </li>
         </ul>
         <p>Each account can read only its own records.</p>

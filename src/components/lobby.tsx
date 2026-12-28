@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { greetingFor } from "@/lib/greeting";
 import { notBuiltYet } from "@/lib/later";
 import { Arrow } from "./arrow";
@@ -9,7 +9,7 @@ import { Doors } from "./doors";
 
 const neverChanges = () => () => {};
 
-export function Lobby({ name }: { name: string | null }) {
+export function Lobby({ name, children }: { name: string | null; children: ReactNode }) {
   const [guide, setGuide] = useState<string | null>(null);
   // Only the browser knows the local time, so the server uses the usual words.
   const greeting = useSyncExternalStore(
@@ -43,12 +43,7 @@ export function Lobby({ name }: { name: string | null }) {
 
       <Doors onPreview={setGuide} />
 
-      <section className="last-session" aria-label="Last session">
-        <span className="badge badge-measured">Last Session</span>
-        <span>
-          <strong>No sessions yet.</strong> Your most recent practice will show here.
-        </span>
-      </section>
+      {children}
     </>
   );
 }

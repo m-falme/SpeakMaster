@@ -10,6 +10,7 @@ import {
   saveOrHold,
   sendHeld,
 } from "@/lib/held-sessions";
+import { ESTIMATE_WEIGHTS, practiceEstimate } from "@/lib/practice-estimate";
 import { INTERVIEWERS } from "@/lib/rooms";
 import {
   applyCorrections,
@@ -50,6 +51,7 @@ export function SessionReport({
 
   const { audio } = session;
   const words = wordMeasuresOf(session);
+  const estimate = practiceEstimate(session);
   const lastWords = previous && wordMeasuresOf(previous);
   const interviewer = INTERVIEWERS.find(({ id }) => id === session.interviewerId);
   const [firstName = "Interviewer"] = interviewer?.name.split(" ") ?? [];
@@ -141,6 +143,14 @@ export function SessionReport({
           <b className="mono">
             {session.selfRating} <small>/ 100</small>
           </b>
+          <span className="strip-next">Practice Estimate</span>
+          {estimate === null ? (
+            "Word-based measures unavailable"
+          ) : (
+            <b className="mono strip-estimate">
+              {estimate} <small>/ 100</small>
+            </b>
+          )}
           <ul>
             <li>
               Pace <b className="mono">{pace === null ? "—" : `${pace} WPM`}</b>
@@ -158,23 +168,29 @@ export function SessionReport({
         </section>
       ) : (
         <>
-          <section className="card rating-card" aria-label="Your self-rating">
+          <section className="card rating-card" aria-label="Your scores">
             <div>
-              <div className="score">
-                <span>Your Self-Rating</span>
-                <b className="mono">
-                  {session.selfRating} <small>/ 100</small>
-                </b>
-                <em>Submitted before the results</em>
+              <div className="scores">
+                <div className="score">
+                  <span>Your Self-Rating</span>
+                  <b className="mono">
+                    {session.selfRating} <small>/ 100</small>
+                  </b>
+                  <em>Submitted before reveal</em>
+                </div>
+                <div className="score score-estimate">
+                  <span>System Practice Estimate</span>
+                  <b className="mono">
+                    {estimate ?? "—"} {estimate !== null && <small>/ 100</small>}
+                  </b>
+                  <em>
+                    {estimate === null
+                      ? "Unavailable"
+                      : "Guidance, not an official grade"}
+                  </em>
+                </div>
               </div>
-              <div className="score-bar" aria-hidden="true">
-                <i style={{ left: `${session.selfRating}%` }} />
-              </div>
-              <div className="score-scale mono" aria-hidden="true">
-                <span>0</span>
-                <span>50</span>
-                <span>100</span>
-              </div>
+              <ScoreBar you={session.selfRating} estimate={estimate} />
             </div>
             <div className="rating-notes">
               <span className="badge badge-measured">Measured in Your Browser</span>
@@ -184,8 +200,9 @@ export function SessionReport({
                 </p>
               )}
               <p>
-                These numbers are estimates from your microphone and your draft transcript. They
-                are for practice, not an official grade.
+                {estimate === null
+                  ? "The word-based measures are unavailable, so there is no Practice Estimate. The measurements from your microphone are below."
+                  : `Your Practice Estimate is calculated from your speaking rate (${ESTIMATE_WEIGHTS.rate}%), filler words (${ESTIMATE_WEIGHTS.fillers}%), pauses (${ESTIMATE_WEIGHTS.pauses}%), and time used (${ESTIMATE_WEIGHTS.time}%).`}
               </p>
               <p className="fine">
                 {session.recognized
@@ -305,6 +322,48 @@ export function SessionReport({
           low. Add them to the transcript if you remember them.
         </p>
       </details>
+    </div>
+  );
+}
+
+/** Both scores on one line. The boxes above already say them in words. */
+function ScoreBar({ you, estimate }: { you: number; estimate: number | null }) {
+  // The lower score is labelled on its left and the higher on its right, so the
+  // labels stay apart. Near the ends of the bar a label turns inwards to fit.
+  const side = (score: number, lower: boolean) =>
+    (lower ? score >= 20 : score > 75) ? "score-label-left" : "score-label-right";
+  return (
+    <div aria-hidden="true">
+      <div className="score-labels">
+        <span className={side(you, estimate === null || you <= estimate)} style={{ left: `${you}%` }}>
+          You · {you}
+        </span>
+        {estimate !== null && (
+          <span
+            className={`score-label-estimate ${side(estimate, estimate < you)}`}
+            style={{ left: `${estimate}%` }}
+          >
+            Estimate · {estimate}
+          </span>
+        )}
+      </div>
+      <div className="score-bar">
+        {estimate !== null && (
+          <span
+            style={{
+              left: `${Math.min(you, estimate)}%`,
+              width: `${Math.abs(you - estimate)}%`,
+            }}
+          />
+        )}
+        <i style={{ left: `${you}%` }} />
+        {estimate !== null && <i className="mark-estimate" style={{ left: `${estimate}%` }} />}
+      </div>
+      <div className="score-scale mono">
+        <span>0</span>
+        <span>50</span>
+        <span>100</span>
+      </div>
     </div>
   );
 }
