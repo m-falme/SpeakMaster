@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { cleanCoaching } from "@/lib/coaching";
+import { ruleCoaching } from "@/lib/rule-coaching";
 import { newSession, toRow } from "@/lib/sessions";
 import { POST as reply } from "./interview/reply/route";
 import { POST as coach } from "./sessions/[id]/coaching/route";
@@ -95,11 +96,40 @@ describe("coaching for a session", () => {
     expect(updates[0].url.searchParams.get("corrected_at")).toBe("is.null");
   });
 
-  test("is not written again when it is already there", async () => {
-    const coaching = { source: "ai", ...AI };
+  test("is not written again when a model already wrote it", async () => {
+    const coaching = { source: "ai", ...AI, summary: "Written earlier." };
     rows = [{ ...toRow(session), coaching }];
     expect(await (await askCoach()).json()).toEqual(coaching);
     expect(modelCalls).toEqual([]);
+    expect(updates).toEqual([]);
+  });
+
+  test("from the rules is replaced once a model can write it", async () => {
+    rows = [{ ...toRow(session), coaching: ruleCoaching(session) }];
+    const coaching = await (await askCoach()).json();
+    expect(coaching).toEqual({ source: "ai", ...AI });
+    expect(modelCalls).toHaveLength(1);
+    expect(updates.map(({ body }) => body)).toEqual([{ coaching }]);
+  });
+
+  test("from the rules stays as saved without a key", async () => {
+    vi.stubEnv("OPENROUTER_API_KEY", "");
+    const coaching = { ...ruleCoaching(session), summary: "Saved earlier." };
+    rows = [{ ...toRow(session), coaching }];
+    expect(await (await askCoach()).json()).toEqual(coaching);
+    expect(modelCalls).toEqual([]);
+    expect(updates).toEqual([]);
+  });
+
+  test.each([
+    ["every model fails", null],
+    ["no answer can be used", "Well done!"],
+  ])("from the rules stays as saved when %s", async (_, answer) => {
+    modelSays = answer;
+    const coaching = { ...ruleCoaching(session), summary: "Saved earlier." };
+    rows = [{ ...toRow(session), coaching }];
+    expect(await (await askCoach()).json()).toEqual(coaching);
+    expect(modelCalls).toHaveLength(2);
     expect(updates).toEqual([]);
   });
 

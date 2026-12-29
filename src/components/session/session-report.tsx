@@ -53,15 +53,21 @@ export function SessionReport({
   useEffect(() => onSessionSaved(initial.id, () => setWaiting(null)), [initial.id]);
 
   // Coaching is written once a session has reached the account, and after a correction.
+  // A report that opens with coaching from the rules also asks, once, whether a model
+  // can replace it. The server decides, and the rules stay on screen until it answers.
+  const [upgrading, setUpgrading] = useState(initial.coaching?.source === "rules");
   const { id, correctedAt } = session;
-  const wanted = !waiting && !session.coaching;
+  const wanted = !waiting && (!session.coaching || upgrading);
   useEffect(() => {
     if (!wanted) return;
     let current = true;
     void requestCoaching(id, correctedAt).then((written) => {
       if (!current) return;
+      setUpgrading(false);
       setSession((now) =>
-        now.correctedAt === correctedAt ? { ...now, coaching: written ?? ruleCoaching(now) } : now,
+        now.correctedAt === correctedAt
+          ? { ...now, coaching: written ?? now.coaching ?? ruleCoaching(now) }
+          : now,
       );
     });
     return () => {
