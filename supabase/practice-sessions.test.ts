@@ -25,9 +25,9 @@ beforeAll(async () => {
     alter default privileges in schema public grant all on tables to anon, authenticated;
     insert into auth.users values ('${ANA}'), ('${BEN}');
   `);
-  await db.exec(migration("20261227000000_create_profiles"));
-  await db.exec(migration("20261227180000_create_practice_sessions"));
-  await db.exec(migration("20261228180000_add_session_coaching"));
+  await db.exec(migration("20261227115803_create_profiles"));
+  await db.exec(migration("20261227151535_create_practice_sessions"));
+  await db.exec(migration("20261228182405_add_session_coaching"));
 }, 60_000);
 
 afterAll(() => db.close());

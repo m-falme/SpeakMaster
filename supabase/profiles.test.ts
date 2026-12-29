@@ -5,7 +5,7 @@ import { CAREER_STAGES, FIRST_ROOMS } from "../src/lib/profile";
 
 /** Runs the real migration in a local Postgres, with stand-ins for Supabase Auth. */
 const MIGRATION = readFileSync(
-  new URL("./migrations/20261227000000_create_profiles.sql", import.meta.url),
+  new URL("./migrations/20261227115803_create_profiles.sql", import.meta.url),
   "utf8",
 );
 const ANA = "00000000-0000-4000-8000-000000000001";
