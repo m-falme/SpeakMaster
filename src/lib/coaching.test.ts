@@ -127,6 +127,21 @@ describe("the coaching prompt", () => {
     expect(user).toContain("Speaking rate and filler words: not available");
     expect(system).toContain("There is no usable transcript");
   });
+
+  test("only without a usable transcript, the model must say word feedback is unavailable", () => {
+    const missing =
+      "state briefly that feedback on the words is unavailable because no usable transcript was captured";
+    const without = coachPrompt(session({ transcript: [you("")] })).system;
+    expect(without).toContain(`In the summary, ${missing}.`);
+    expect(without).toContain("comment only on what was measured");
+    expect(without).toContain("Never mention feelings");
+
+    const complete = coachPrompt(session()).system;
+    expect(complete).not.toContain(missing);
+    expect(complete).toContain(
+      "The transcript is automatic, so do not correct spelling or odd words.",
+    );
+  });
 });
 
 describe("reading the model's coaching", () => {
