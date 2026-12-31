@@ -1,31 +1,32 @@
-/* Design tokens from Step 2 §4.1 (Daylight) and §4.3 (Dark Studio). */
+/* Design tokens: Daylight (walnut doors on a white page) and Dark Studio. */
 
 :root {
   color-scheme: light;
 
-  --bg-canvas: #f6f4ef;
+  --bg-canvas: #ffffff;
   --bg-surface: #ffffff;
-  --bg-inset: #efece5;
-  --bg-bar: rgba(246, 244, 239, 0.92);
-  --border-subtle: #e2ddd3;
-  --border-strong: #c8c0b2;
+  --bg-inset: #f1f2f1;
+  --bg-bar: rgba(255, 255, 255, 0.92);
+  --border-subtle: #e2e4e2;
+  --border-strong: #bfc3c0;
   /* Edges of fields, which need 3:1 to be seen as controls. */
-  --border-control: #8a8275;
-  --ink-primary: #181715;
-  --ink-secondary: #57534e;
-  --ink-muted: #736d66;
+  --border-control: #6f7572;
+  --ink-primary: #141414;
+  --ink-secondary: #3f4341;
+  --ink-muted: #5a5f5c;
 
-  --accent-primary: #0f5c52;
-  --accent-primary-hover: #0b463e;
-  --accent-primary-soft: #e6f2f0;
-  --accent-primary-border: #bfd9d4;
-  --accent-primary-ring: rgba(15, 92, 82, 0.16);
+  --accent-primary: #1f4d36;
+  --accent-primary-hover: #173b29;
+  --accent-primary-soft: #e6efe9;
+  --accent-primary-border: #bfd5c7;
+  --accent-primary-ring: rgba(31, 77, 54, 0.16);
   --on-accent: #ffffff;
-  --info-ink: #0b463e;
+  --info-ink: #1a4330;
 
-  --accent-brass: #a16207;
-  --accent-brass-soft: #fef7e6;
-  --accent-brass-border: #f3dfb2;
+  /* Brass in Dark Studio. Daylight keeps its warmth for the doors. */
+  --accent-brass: #3f4341;
+  --accent-brass-soft: #f1f2f1;
+  --accent-brass-border: #bfc3c0;
   --on-brass: #ffffff;
 
   --status-positive: #15803d;
@@ -37,45 +38,58 @@
   --status-danger-soft: #fdecec;
   --status-danger-border: #f5c6c6;
 
-  --measured-bg: #f1f5f9;
-  --measured-ink: #334155;
-  --measured-border: #cbd5e1;
-  --ai-bg: #fef3c7;
-  --ai-ink: #92400e;
-  --ai-border: #fde68a;
+  --measured-bg: #eceeec;
+  --measured-ink: #3a3f3d;
+  --measured-border: #cfd3d0;
+  --ai-bg: #e6efe9;
+  --ai-ink: #1a4330;
+  --ai-border: #bfd5c7;
 
-  /* Door and hallway materials */
-  --hall: #efece5;
-  --door-frame-top: #eae5db;
-  --door-frame-bottom: #ddd6c8;
-  --door-frame-border: #c8c0b2;
-  --door-panel-top: #ffffff;
-  --door-panel-bottom: #fbf8f1;
-  --door-edge: #c8c0b2;
-  --door-groove: rgba(24, 23, 21, 0.08);
-  --door-ajar: linear-gradient(90deg, #e2ddd3 0%, #fff7e0 94%, #fde68a 100%);
-  --floor-top: #e2ddd3;
-  --floor-bottom: #eae5db;
-  --spotlight: rgba(255, 247, 224, 0.9);
+  /* Door and hallway materials. The frame and panel colours show until the
+     walnut in daylight.css has loaded. */
+  --hall: #f6f7f6;
+  --door-frame-top: #3a2214;
+  --door-frame-bottom: #3a2214;
+  --door-frame-border: #2a170c;
+  --door-panel-top: #6d4528;
+  --door-panel-bottom: #6d4528;
+  --door-edge: #2a170c;
+  --door-groove: rgba(255, 240, 225, 0.16);
+  /* The unlit doorway behind an opening door, with a little light on the jamb */
+  --door-ajar: linear-gradient(90deg, #0d0805 0%, #0d0805 94%, #1c110a 98%, #2e1b10 100%);
+  --door-ink: #ffffff;
+  --door-ink-secondary: #f6efe6;
+  --door-action: #ffffff;
+  --door-action-hover: #dcefe3;
+  --door-handle: linear-gradient(90deg, #7c8285 0%, #e3e6e7 38%, #b9bec0 62%, #8a9093 100%);
+  --floor-top: #e6e8e6;
+  --floor-bottom: #e6e8e6;
+  --floor-edge: #d2d5d2;
+  --floor-line: rgba(20, 20, 20, 0.07);
+  --spotlight: transparent;
 
-  --niche: radial-gradient(circle at 50% 45%, #fff7e0 0%, #efe6d2 100%);
-  --surprise: linear-gradient(180deg, #fbf8f1 0%, #f3eee3 100%);
-  --dialog: #fffcf8;
-  --scrim: rgba(24, 23, 21, 0.46);
+  --hero-frame: #3a2214;
+  --hero-frame-width: 10px;
 
-  --shadow-card: 0 2px 10px rgba(24, 23, 21, 0.04);
-  --shadow-raised: 0 12px 28px rgba(24, 23, 21, 0.09);
-  --shadow-panel: 0 24px 60px rgba(24, 23, 21, 0.1);
-  --shadow-accent: 0 14px 30px rgba(15, 92, 82, 0.14);
-  --shadow-door: 0 18px 34px rgba(24, 23, 21, 0.16);
+  /* Labels on photographs */
+  --photo-ink: #ffffff;
+  --photo-ink-soft: #dcdedd;
+  --brass-label: #ffffff;
 
-  /* The same in both themes: the live rooms, brass fittings, and photo labels. */
+  --niche: #f1f2f1;
+  --surprise: #ffffff;
+  --dialog: #ffffff;
+  --scrim: rgba(20, 20, 20, 0.46);
+
+  --shadow-card: 0 2px 10px rgba(20, 20, 20, 0.04);
+  --shadow-raised: 0 12px 28px rgba(20, 20, 20, 0.09);
+  --shadow-panel: 0 24px 60px rgba(20, 20, 20, 0.1);
+  --shadow-accent: 0 14px 30px rgba(31, 77, 54, 0.14);
+  --shadow-door: 0 22px 40px rgba(40, 24, 14, 0.24);
+
+  /* The same in both themes: the live rooms and the plate behind photo labels. */
   --stage-charcoal: #111315;
-  --door-handle: linear-gradient(180deg, #d8b878, #9c7a3c);
   --photo-label: rgba(17, 19, 21, 0.8);
-  --photo-ink: #f4f2ed;
-  --photo-ink-soft: #d6d2ca;
-  --brass-label: #e8cc92;
 
   --font-display: var(--font-newsreader), Georgia, serif;
   --font-ui: var(--font-dm-sans), system-ui, sans-serif;
@@ -135,9 +149,23 @@
   --door-edge: #0a0b0a;
   --door-groove: rgba(255, 255, 255, 0.05);
   --door-ajar: linear-gradient(90deg, #2e322e 0%, #6b5518 94%, #eab308 100%);
+  --door-ink: #f4f2ed;
+  --door-ink-secondary: #a8a49c;
+  --door-action: #14b8a6;
+  --door-action-hover: #2dd4bf;
+  --door-handle: linear-gradient(180deg, #d8b878, #9c7a3c);
   --floor-top: #211e1a;
   --floor-bottom: #151513;
+  --floor-edge: #3d3931;
+  --floor-line: rgba(255, 255, 255, 0.05);
   --spotlight: rgba(255, 204, 136, 0.11);
+
+  --hero-frame: #3d3931;
+  --hero-frame-width: 1px;
+
+  --photo-ink: #f4f2ed;
+  --photo-ink-soft: #d6d2ca;
+  --brass-label: #e8cc92;
 
   --niche: radial-gradient(circle at 50% 45%, #3a3322 0%, #242724 100%);
   --surprise: linear-gradient(180deg, #211f19 0%, #1b1d1b 100%);

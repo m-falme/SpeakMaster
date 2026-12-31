@@ -8,6 +8,7 @@ import "@/styles/public.css";
 import "@/styles/lobby.css";
 import "@/styles/setup.css";
 import "@/styles/session.css";
+import "@/styles/daylight.css";
 
 // The optical size axis gives large headings their finer strokes.
 const newsreader = Newsreader({

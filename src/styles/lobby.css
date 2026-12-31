@@ -96,7 +96,7 @@
   transition: border-color 320ms var(--ease-door);
 }
 
-/* The warm light in the gap, faded in because gradients cannot animate. */
+/* The light in the gap, faded in because gradients cannot animate. */
 .door-frame::before {
   content: "";
   position: absolute;
@@ -225,11 +225,12 @@
   font-size: 27px;
   line-height: 1.1;
   letter-spacing: -0.01em;
+  color: var(--door-ink);
 }
 
 .door-about {
   margin: 8px 0 12px;
-  color: var(--ink-secondary);
+  color: var(--door-ink-secondary);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -241,14 +242,14 @@
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--door-groove);
-  color: var(--accent-primary);
+  color: var(--door-action);
   font-size: 14px;
   font-weight: 600;
 }
 
 .door:hover .door-action,
 .door:focus-visible .door-action {
-  color: var(--accent-primary-hover);
+  color: var(--door-action-hover);
 }
 
 /* Written on the floor in front of the door */
@@ -265,12 +266,12 @@
 .hall-floor {
   height: 64px;
   margin: 0 -36px;
-  border-top: 1px solid var(--door-frame-border);
+  border-top: 1px solid var(--floor-edge);
   background:
     repeating-linear-gradient(
       90deg,
       transparent 0 132px,
-      var(--door-groove) 132px 133px
+      var(--floor-line) 132px 133px
     ),
     radial-gradient(ellipse 70% 100% at 50% 0%, var(--spotlight), transparent 75%),
     linear-gradient(180deg, var(--floor-top), var(--floor-bottom));

@@ -1,0 +1,225 @@
+/*
+ * Daylight only: the walnut, and neutral colours for the few parts that are
+ * drawn the same way in both themes. Dark Studio never matches these rules, so
+ * it does not download the wood. `:where` adds no weight, so hover and selected
+ * styles in the other files still win.
+ *
+ * The wood is drawn at two thirds of its size, to stay sharp on dense screens.
+ */
+
+:where(:root:not([data-theme="dark"])) {
+  /* Outlined buttons, whose edge is all that marks them on a white page */
+  .btn-secondary,
+  .theme-toggle,
+  .mini-btn,
+  .briefing-btn {
+    border-color: var(--border-control);
+  }
+
+  .select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='7'%3E%3Cpath d='M0 0h9L4.5 7z' fill='%236f7572'/%3E%3C/svg%3E");
+  }
+
+  /* Door frames: upright grain at the sides, level grain along the top rail.
+     Each door takes another part of the wood. */
+
+  .door-frame,
+  .later-door {
+    background: var(--door-frame-top) url("./wood/casing.webp") var(--casing-x, 0) 0 / 213px 640px;
+  }
+
+  .later-door {
+    position: relative;
+  }
+
+  .door-frame::after,
+  .later-door::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 11px;
+    border-radius: 7px 7px 0 0;
+    background: url("./wood/casing-rail.webp") var(--rail-x, 0) var(--rail-y, 0) / 733px 60px;
+    box-shadow: inset 0 1px 0 rgba(255, 225, 200, 0.18);
+  }
+
+  .later-door::after {
+    height: 10px;
+  }
+
+  .door-frame {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 225, 200, 0.18),
+      inset 0 0 0 1px rgba(0, 0, 0, 0.25),
+      var(--shadow-door);
+  }
+
+  .door:nth-child(2) {
+    --rail-x: -120px;
+    --rail-y: -12px;
+    --casing-x: -41px;
+  }
+
+  .door:nth-child(3) {
+    --rail-x: -240px;
+    --rail-y: -24px;
+    --casing-x: -82px;
+  }
+
+  .door:nth-child(4) {
+    --rail-x: -360px;
+    --rail-y: -36px;
+    --casing-x: -123px;
+  }
+
+  .door:nth-child(5) {
+    --rail-x: -480px;
+    --rail-y: -48px;
+    --casing-x: -164px;
+  }
+
+  /* Door leaves: rich grain around a slightly quieter field that holds the text.
+     The tint softens the grain but must leave it easy to see. */
+
+  .door-panel {
+    background: var(--door-panel-top) url("./wood/panel-a.webp") center bottom / cover no-repeat;
+    box-shadow: inset 0 1px 0 rgba(255, 225, 200, 0.14);
+    isolation: isolate;
+  }
+
+  .door:nth-child(2) .door-panel {
+    background-image: url("./wood/panel-b.webp");
+  }
+
+  .door:nth-child(3) .door-panel {
+    background-image: url("./wood/panel-c.webp");
+  }
+
+  .door:nth-child(4) .door-panel {
+    background-image: url("./wood/panel-d.webp");
+  }
+
+  .door:nth-child(5) .door-panel {
+    background-image: url("./wood/panel-e.webp");
+  }
+
+  .door-panel::before {
+    z-index: -1;
+    background: rgba(92, 57, 33, 0.25);
+    box-shadow:
+      inset 1px 1px 0 rgba(0, 0, 0, 0.28),
+      1px 1px 0 rgba(255, 225, 200, 0.1);
+  }
+
+  .door-title,
+  .door-about,
+  .door-action {
+    text-shadow: 0 1px 2px rgba(20, 10, 4, 0.45);
+  }
+
+  .door-action {
+    border-top-color: rgba(255, 240, 225, 0.28);
+  }
+
+  .door-handle {
+    width: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+
+  /* The closed door on pages that are coming soon */
+  .later-door span {
+    background:
+      var(--door-handle) right 9px top 55% / 6px 50px no-repeat,
+      url("./wood/panel-a.webp") center / cover no-repeat,
+      var(--door-panel-top);
+  }
+
+  /* The photo on the landing page hangs in a walnut frame. */
+  .doorway-photo {
+    border-color: transparent;
+    border-radius: 10px;
+    background:
+      url("./wood/hero-rail.webp") 0 0 / 933px 10px no-repeat border-box,
+      url("./wood/hero-rail.webp") 100% 100% / 933px 10px no-repeat border-box,
+      url("./wood/hero-stile.webp") 0 0 / 10px 733px no-repeat border-box,
+      url("./wood/hero-stile.webp") 100% 100% / 10px 733px no-repeat border-box,
+      var(--hero-frame) border-box;
+  }
+
+  /* Neutral versions of the cream and gold in the photographs' captions, the
+     small illustrations, and the live rooms */
+
+  .auth-door,
+  .scene-band,
+  .stage {
+    color: #ffffff;
+  }
+
+  .auth-copy li {
+    color: #e6e8e6;
+  }
+
+  .auth-copy .tick {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  .portrait-unknown span {
+    background: var(--ink-primary);
+    color: #ffffff;
+  }
+
+  .call-slide {
+    color: var(--ink-primary);
+  }
+
+  .call-bars {
+    border-bottom-color: var(--border-strong);
+  }
+
+  .call-bars i {
+    background: var(--accent-primary);
+  }
+
+  .audience-heads i {
+    background: #aeb4b0;
+  }
+
+  .audience-heads i:first-child {
+    background: #cfd3d0;
+  }
+
+  .audience-heads i:nth-child(3) {
+    background: #979e9a;
+  }
+
+  .audience-heads i:nth-child(4) {
+    background: #c0c5c2;
+  }
+
+  .check-view,
+  .nameplate small,
+  .door-caption p,
+  .room-chip,
+  .stand-in-note,
+  .controls-right {
+    color: #dcdedd;
+  }
+
+  .timer span:last-child {
+    color: #a5aaa7;
+  }
+
+  .door-progress i {
+    background: #e3e6e7;
+  }
+
+  .stand-in,
+  .follow-up {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+}

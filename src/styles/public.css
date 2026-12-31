@@ -51,7 +51,7 @@
   scroll-margin-top: 32px;
 }
 
-/* A warm light falls from the open door. */
+/* In Dark Studio, a warm light falls from the open door. */
 .hero {
   overflow: hidden;
   border-bottom: 1px solid var(--border-subtle);
@@ -114,7 +114,7 @@
   position: relative;
   aspect-ratio: 16 / 10.4;
   overflow: hidden;
-  border: 1px solid var(--door-frame-border);
+  border: var(--hero-frame-width) solid var(--hero-frame);
   border-radius: 6px;
   box-shadow: var(--shadow-door);
 }
@@ -130,8 +130,8 @@
 
 .doorway-caption {
   position: absolute;
-  bottom: 18px;
-  left: 22px;
+  bottom: calc(17px + var(--hero-frame-width));
+  left: calc(21px + var(--hero-frame-width));
   color: var(--photo-ink-soft);
   font-size: 13.5px;
 }

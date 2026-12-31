@@ -60,20 +60,20 @@ describe("colour contrast", () => {
         "accent-brass-soft",
         "measured-bg",
         "hall",
-        "door-panel-top",
-        "door-panel-bottom",
         "floor-top",
         "floor-bottom",
       ].map((background) => [ink, background]),
     ),
     ["ink-muted", "bg-canvas"],
     ["ink-muted", "bg-surface"],
+    ["ink-muted", "bg-inset"],
     ["accent-primary", "bg-canvas"],
     ["accent-primary", "bg-surface"],
     ["accent-primary", "accent-primary-soft"],
-    ["accent-primary", "door-panel-top"],
-    ["accent-primary", "door-panel-bottom"],
-    ["accent-primary-hover", "door-panel-bottom"],
+    ...["door-ink", "door-ink-secondary", "door-action", "door-action-hover"].flatMap((ink) => [
+      [ink, "door-panel-top"],
+      [ink, "door-panel-bottom"],
+    ]),
     ["on-accent", "accent-primary"],
     ["on-accent", "accent-primary-hover"],
     ["info-ink", "accent-primary-soft"],
@@ -102,23 +102,86 @@ describe("colour contrast", () => {
     });
   }
 
-  test.each(["photo-ink", "photo-ink-soft", "brass-label"])(
-    "%s on a photo label, even over a white photo",
-    (ink) => {
-      const label = css.match(/--photo-label: rgba\((\d+), (\d+), (\d+), ([\d.]+)\);/);
-      const [red, green, blue, alpha] = label!.slice(1).map(Number);
-      const overWhite = [red, green, blue]
-        .map((value) => Math.round(value * alpha + 255 * (1 - alpha)))
-        .map((value) => value.toString(16).padStart(2, "0"))
-        .join("");
-      expect(contrast(daylight[ink], `#${overWhite}`)).toBeGreaterThanOrEqual(4.5);
-    },
-  );
+  for (const [theme, tokens] of themes) {
+    test.each(["photo-ink", "photo-ink-soft", "brass-label"])(
+      `${theme}: %s on a photo label, even over a white photo`,
+      (ink) => {
+        const label = css.match(/--photo-label: rgba\((\d+), (\d+), (\d+), ([\d.]+)\);/);
+        expect(contrast(tokens[ink], over(label!, "#ffffff"))).toBeGreaterThanOrEqual(4.5);
+      },
+    );
+  }
 
-  test("Dark Studio sets its own value for every colour that depends on the theme", () => {
-    const shared = ["stage-charcoal", "photo-ink", "photo-ink-soft", "brass-label"];
-    const themed = Object.keys(daylight).filter((name) => !shared.includes(name));
-    expect(Object.keys(dark).sort()).toEqual(themed.sort());
+  test("Dark Studio sets its own value for everything that depends on the theme", () => {
+    const [light, own] = css
+      .split('[data-theme="dark"]')
+      .map((block) => [...block.matchAll(/^ {2}--([\w-]+):/gm)].map(([, name]) => name));
+    const shared = /^(stage-charcoal|photo-label|font-\w+|ease-door)$/;
+    expect(own.sort()).toEqual(light.filter((name) => !shared.test(name)).sort());
+  });
+
+  test("Dark Studio's doors keep the page's own colours and brass handles", () => {
+    expect(dark["door-ink"]).toBe(dark["ink-primary"]);
+    expect(dark["door-ink-secondary"]).toBe(dark["ink-secondary"]);
+    expect(dark["door-action"]).toBe(dark["accent-primary"]);
+    expect(dark["door-action-hover"]).toBe(dark["accent-primary-hover"]);
+    expect(dark["hero-frame"]).toBe(dark["door-frame-border"]);
+    expect(dark["floor-edge"]).toBe(dark["door-frame-border"]);
+    expect(dark["brass-label"]).toBe("#e8cc92");
+    expect(css.split('[data-theme="dark"]')[1]).toContain(
+      "--door-handle: linear-gradient(180deg, #d8b878, #9c7a3c);",
+    );
+  });
+
+  test("Daylight is a white page with no cream or beige away from the doors", () => {
+    expect(daylight["bg-canvas"]).toBe("#ffffff");
+    const neutral = Object.entries(daylight).filter(
+      ([name]) => !/^(door|hero|status)-/.test(name),
+    );
+    for (const [name, hex] of neutral) {
+      const red = parseInt(hex.slice(1, 3), 16);
+      const blue = parseInt(hex.slice(5, 7), 16);
+      expect(red - blue, name).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test("an opening Daylight door shows a doorway darker than its frame", () => {
+    const [light, own] = css
+      .split('[data-theme="dark"]')
+      .map((block) => block.match(/--door-ajar: (.*);/)![1]);
+    const stops = light.match(/#[0-9a-f]{6}/g)!;
+    expect(stops.length).toBeGreaterThan(1);
+    for (const stop of stops) {
+      expect(luminance(stop)).toBeLessThan(luminance(daylight["door-frame-top"]));
+    }
+    expect(own).toBe("linear-gradient(90deg, #2e322e 0%, #6b5518 94%, #eab308 100%)");
+  });
+
+  describe("door text on the walnut", () => {
+    const walnut = readFileSync(new URL("../styles/daylight.css", import.meta.url), "utf8");
+    // The lightest pixel in styles/wood/panel-*.webp, found in panel-c.
+    // Measure again if those pictures change.
+    const lightestWood = "#916345";
+    const tint = walnut.match(
+      /\.door-panel::before \{[^}]*background: rgba\((\d+), (\d+), (\d+), ([\d.]+)\);/,
+    )!;
+    const inks = ["door-ink", "door-ink-secondary", "door-action", "door-action-hover"];
+
+    test.each(inks)("%s on the tinted panel, over the lightest grain", (ink) => {
+      expect(contrast(daylight[ink], over(tint, lightestWood))).toBeGreaterThanOrEqual(4.5);
+    });
+
+    test("the tint calms the grain without hiding it", () => {
+      const strength = Number(tint[4]);
+      expect(strength).toBeGreaterThan(0);
+      expect(strength).toBeLessThanOrEqual(0.35);
+    });
+
+    test("only Daylight can load the wood", () => {
+      // One block holds every rule, and it leaves Dark Studio out.
+      const outermost = walnut.replace(/\/\*[\s\S]*?\*\//g, "").match(/^\S.*$/gm);
+      expect(outermost).toEqual([':where(:root:not([data-theme="dark"])) {', "}"]);
+    });
   });
 });
 
@@ -126,6 +189,16 @@ function colours(block: string): Record<string, string> {
   return Object.fromEntries(
     [...block.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6});/g)].map(([, name, hex]) => [name, hex]),
   );
+}
+
+/** The colour seen when a see-through rgba() match lies over a solid one. */
+function over(rgba: RegExpMatchArray, background: string): string {
+  const [red, green, blue, alpha] = rgba.slice(1).map(Number);
+  const mixed = [red, green, blue].map((value, index) => {
+    const under = parseInt(background.slice(1 + index * 2, 3 + index * 2), 16);
+    return Math.round(value * alpha + under * (1 - alpha));
+  });
+  return "#" + mixed.map((value) => value.toString(16).padStart(2, "0")).join("");
 }
 
 function contrast(a: string, b: string): number {
