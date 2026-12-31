@@ -9,7 +9,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
   background: var(--bg-surface);
-  box-shadow: 0 30px 80px rgba(24, 23, 21, 0.35);
+  box-shadow: var(--shadow-panel);
   color: var(--ink-primary);
 }
 
@@ -28,11 +28,11 @@
 }
 
 .check-head h2 {
-  margin-top: 4px;
-  font-size: 26px;
+  font-size: 30px;
+  line-height: 1.2;
 }
 
-.check-head p:last-child {
+.check-head p {
   margin-top: 3px;
   color: var(--ink-secondary);
   font-size: 13.5px;
@@ -337,7 +337,7 @@
 }
 
 .door-chip .mono {
-  color: #e7c27a;
+  color: var(--brass-label);
   font-size: 12px;
   letter-spacing: 0.08em;
 }
@@ -505,7 +505,7 @@
 
 .room-topic {
   overflow: hidden;
-  color: #facc15;
+  color: var(--photo-ink);
   text-overflow: ellipsis;
 }
 
@@ -643,7 +643,7 @@
 }
 
 .caption-question strong {
-  color: #facc15;
+  color: #ffffff;
 }
 
 /* Two lines, kept at the newest words. */
@@ -996,21 +996,25 @@
 
 /* The report */
 
+.report {
+  padding-top: 36px;
+}
+
 .report-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  padding: 10px 0 8px;
+  padding-bottom: 20px;
 }
 
 .report-head h1 {
-  font-size: 28px;
-  letter-spacing: -0.02em;
+  font-size: 36px;
+  line-height: 1.15;
 }
 
 .report-head p {
-  margin-top: 3px;
+  margin-top: 6px;
   color: var(--ink-secondary);
   font-size: 13.5px;
 }
@@ -1084,12 +1088,13 @@
   line-height: 1.1;
 }
 
-.score small {
+.report .score small {
+  color: var(--ink-secondary);
   font-size: 15px;
 }
 
 .score em {
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
   font-size: 11px;
   font-style: normal;
 }
@@ -1158,7 +1163,7 @@
 .score-bar span {
   position: absolute;
   height: 100%;
-  background: var(--accent-brass);
+  background: var(--border-control);
 }
 
 .score-scale {

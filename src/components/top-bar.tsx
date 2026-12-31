@@ -44,7 +44,18 @@ export function TopBar({ account }: { account: Account | null }) {
 
       <div className="top-bar-right">
         <span className="streak-pill">
-          <span aria-hidden="true">🔥</span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3c1 3.5 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2 .8-3.2 1.8-4.3.3 1.2 1 2 1.9 2.3C10.6 8.3 11 5.6 12 3z" />
+          </svg>
           <span>
             <span className="mono">0d</span> streak
           </span>

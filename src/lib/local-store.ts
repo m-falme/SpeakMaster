@@ -5,7 +5,7 @@ export function localStore(name: string, storeName: string) {
       const request = indexedDB.open(name, 1);
       request.onupgradeneeded = () => {
         const store = request.result.createObjectStore(storeName, { keyPath: "key" });
-        // Lets account deletion clear one account's items in slice 8.
+        // Will let account deletion clear one account's items.
         store.createIndex("scope", "scope");
       };
       request.onsuccess = () => resolve(request.result);

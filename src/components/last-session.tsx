@@ -7,7 +7,7 @@ import { Arrow } from "./arrow";
 export function LastSession({ session }: { session: PracticeSession | "unavailable" | null }) {
   return (
     <section className="last-session" aria-label="Last session">
-      <span className="badge badge-measured">Last Session</span>
+      <span className="last-session-label">Last session</span>
       {session === null ? (
         <span>
           <strong>No sessions yet.</strong> Your most recent practice will show here.

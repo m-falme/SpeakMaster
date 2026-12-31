@@ -1,3 +1,4 @@
+import { CoachingIcon, MeasuredIcon } from "@/components/feedback-icons";
 import type { Coaching, CoachingPoint } from "@/lib/coaching";
 
 /** The short description beside the scores. Null while it is being written. */
@@ -13,7 +14,8 @@ export function CoachingSummary({
   return (
     <div role="status">
       <span className={`badge ${byRules ? "badge-measured" : "badge-ai"}`}>
-        {byRules ? "Coaching From Your Measurements" : "✦ AI Coaching Interpretation"}
+        {byRules ? <MeasuredIcon /> : <CoachingIcon />}
+        {byRules ? "Coaching from your measurements" : "AI coaching interpretation"}
       </span>
       <p>
         {coaching?.summary ??
@@ -55,7 +57,8 @@ function Points({
       <div>
         <h2 className="display">{title}</h2>
         <span className={`badge ${byRules ? "badge-measured" : "badge-ai"}`}>
-          {byRules ? "From Your Measurements" : "✦ AI Coaching"}
+          {byRules ? <MeasuredIcon /> : <CoachingIcon />}
+          {byRules ? "From your measurements" : "AI coaching"}
         </span>
       </div>
       {!points ? (

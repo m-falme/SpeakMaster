@@ -92,7 +92,7 @@ export function BoardroomSetup({ role }: { role: BoardRole }) {
             layout="board"
             people={directors}
             selected={seats.selected}
-            chair={chairId ? { id: chairId, badge: "MEETING CHAIR" } : undefined}
+            chair={chairId ? { id: chairId, badge: "Meeting chair" } : undefined}
             surprise={{
               tag: "Balanced board",
               about: "A balanced set of 3–4 named directors is chosen for you.",

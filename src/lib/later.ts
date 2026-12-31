@@ -1,24 +1,23 @@
 /**
- * Parts of the signed-off design that are visible now but built in a later
- * slice. Every "not built yet" message comes from here, so the slice named on
- * screen is always the same one.
+ * Parts of the signed-off design that are visible now but not built yet. Every
+ * message about them comes from here, so the wording is always the same.
  */
-export const LATER = {
-  otherRooms: { what: "The mic check and this practice room are", slice: 6 },
-  voicePreview: { what: "Voice previews are", slice: 5 },
-  projects: { what: "Saving and editing projects is", slice: 6 },
-  slides: { what: "Slide upload and screen sharing are", slice: 7 },
-  pdfText: { what: "Reading text from a PDF is", slice: 7 },
-  drills: { what: "Daily Drills are", slice: 8 },
-  learningPath: { what: "The Learning Path is", slice: 8 },
-  baseline: { what: "The 5-Minute Baseline Assessment is", slice: 8 },
-  progress: { what: "Progress is", slice: 8 },
-  profile: { what: "Profile and settings are", slice: 8 },
-} as const satisfies Record<string, { what: string; slice: number }>;
+const LATER = {
+  otherRooms: "The mic check and this practice room are",
+  voicePreview: "Voice previews are",
+  projects: "Saving and editing projects is",
+  slides: "Slide upload and screen sharing are",
+  pdfText: "Reading text from a PDF is",
+  drills: "Daily Drills are",
+  learningPath: "The Learning Path is",
+  baseline: "The 5-Minute Baseline Assessment is",
+  progress: "Progress is",
+  profile: "Profile and settings are",
+} as const;
 
 export type LaterFeature = keyof typeof LATER;
+export const LATER_FEATURES = Object.keys(LATER) as LaterFeature[];
 
 export function notBuiltYet(feature: LaterFeature): string {
-  const { what, slice } = LATER[feature];
-  return `${what} not built yet (slice ${slice}).`;
+  return `${LATER[feature]} coming soon, but not available yet.`;
 }

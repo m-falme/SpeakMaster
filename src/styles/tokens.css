@@ -9,6 +9,8 @@
   --bg-bar: rgba(246, 244, 239, 0.92);
   --border-subtle: #e2ddd3;
   --border-strong: #c8c0b2;
+  /* Edges of fields, which need 3:1 to be seen as controls. */
+  --border-control: #8a8275;
   --ink-primary: #181715;
   --ink-secondary: #57534e;
   --ink-muted: #736d66;
@@ -42,8 +44,20 @@
   --ai-ink: #92400e;
   --ai-border: #fde68a;
 
-  --door-frame: #eae5db;
+  /* Door and hallway materials */
+  --hall: #efece5;
+  --door-frame-top: #eae5db;
+  --door-frame-bottom: #ddd6c8;
+  --door-frame-border: #c8c0b2;
+  --door-panel-top: #ffffff;
+  --door-panel-bottom: #fbf8f1;
+  --door-edge: #c8c0b2;
+  --door-groove: rgba(24, 23, 21, 0.08);
   --door-ajar: linear-gradient(90deg, #e2ddd3 0%, #fff7e0 94%, #fde68a 100%);
+  --floor-top: #e2ddd3;
+  --floor-bottom: #eae5db;
+  --spotlight: rgba(255, 247, 224, 0.9);
+
   --niche: radial-gradient(circle at 50% 45%, #fff7e0 0%, #efe6d2 100%);
   --surprise: linear-gradient(180deg, #fbf8f1 0%, #f3eee3 100%);
   --dialog: #fffcf8;
@@ -53,11 +67,17 @@
   --shadow-raised: 0 12px 28px rgba(24, 23, 21, 0.09);
   --shadow-panel: 0 24px 60px rgba(24, 23, 21, 0.1);
   --shadow-accent: 0 14px 30px rgba(15, 92, 82, 0.14);
+  --shadow-door: 0 18px 34px rgba(24, 23, 21, 0.16);
 
-  /* Stage Charcoal, ready for the active rooms in later slices. */
+  /* The same in both themes: the live rooms, brass fittings, and photo labels. */
   --stage-charcoal: #111315;
+  --door-handle: linear-gradient(180deg, #d8b878, #9c7a3c);
+  --photo-label: rgba(17, 19, 21, 0.8);
+  --photo-ink: #f4f2ed;
+  --photo-ink-soft: #d6d2ca;
+  --brass-label: #e8cc92;
 
-  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-display: var(--font-newsreader), Georgia, serif;
   --font-ui: var(--font-dm-sans), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --ease-door: cubic-bezier(0.22, 1, 0.36, 1);
@@ -72,6 +92,7 @@
   --bg-bar: rgba(18, 19, 18, 0.92);
   --border-subtle: #2e322e;
   --border-strong: #4a504a;
+  --border-control: #6b726b;
   --ink-primary: #f4f2ed;
   --ink-secondary: #a8a49c;
   --ink-muted: #9b978f;
@@ -105,8 +126,19 @@
   --ai-ink: #fcd34d;
   --ai-border: #614a16;
 
-  --door-frame: #242724;
+  --hall: #151614;
+  --door-frame-top: #2c2924;
+  --door-frame-bottom: #1e1d1a;
+  --door-frame-border: #3d3931;
+  --door-panel-top: #1d1e1c;
+  --door-panel-bottom: #191a18;
+  --door-edge: #0a0b0a;
+  --door-groove: rgba(255, 255, 255, 0.05);
   --door-ajar: linear-gradient(90deg, #2e322e 0%, #6b5518 94%, #eab308 100%);
+  --floor-top: #211e1a;
+  --floor-bottom: #151513;
+  --spotlight: rgba(255, 204, 136, 0.11);
+
   --niche: radial-gradient(circle at 50% 45%, #3a3322 0%, #242724 100%);
   --surprise: linear-gradient(180deg, #211f19 0%, #1b1d1b 100%);
   --dialog: #1b1d1b;
@@ -116,4 +148,5 @@
   --shadow-raised: 0 12px 28px rgba(0, 0, 0, 0.4);
   --shadow-panel: 0 24px 60px rgba(0, 0, 0, 0.45);
   --shadow-accent: 0 14px 30px rgba(0, 0, 0, 0.45);
+  --shadow-door: 0 30px 50px rgba(0, 0, 0, 0.45);
 }

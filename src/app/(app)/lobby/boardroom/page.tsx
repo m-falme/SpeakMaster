@@ -46,7 +46,7 @@ export default function BoardroomPage() {
       </PageHead>
 
       <div className="roles">
-        {BOARD_ROLE_CARDS.map(({ role, verb, title, aside, about, time, action }, index) => (
+        {BOARD_ROLE_CARDS.map(({ role, title, aside, about, time, action }) => (
           <article key={role} className="role-card">
             <div className="role-icon">
               <svg
@@ -60,9 +60,6 @@ export default function BoardroomPage() {
               >
                 {ICONS[role]}
               </svg>
-            </div>
-            <div className="role-kicker mono">
-              Role 0{index + 1} · {verb}
             </div>
             <h2 className="display">
               {title} {aside && <small>{aside}</small>}

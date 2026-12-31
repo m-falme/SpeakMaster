@@ -88,7 +88,7 @@ export default function PanelsPage() {
             <div className="pick-body">
               <div className="chips">
                 <span className="chip mono">{limits}</span>
-                <span className={highlight ? "chip chip-brass" : "chip"}>{feature}</span>
+                <span className={highlight ? "chip chip-strong" : "chip"}>{feature}</span>
               </div>
               <h2 className="display">{PANELS[format].name}</h2>
               <p>{about}</p>

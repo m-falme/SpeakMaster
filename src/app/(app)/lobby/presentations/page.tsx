@@ -156,7 +156,6 @@ function OnlineCall() {
   return (
     <div className="call" aria-hidden="true">
       <div className="call-slide">
-        <small>CAMPUS PROJECT</small>
         <b className="display">Mobile Money on Campus</b>
         <div className="call-bars">
           {[40, 58, 74, 92].map((height) => (
@@ -180,7 +179,7 @@ function Chips() {
   return (
     <div className="chips">
       <span className="chip mono">5 min default · 20 min max</span>
-      <span className="chip chip-brass">Optional Slides</span>
+      <span className="chip chip-strong">Optional Slides</span>
       <span className="chip">Unnamed Audience</span>
     </div>
   );

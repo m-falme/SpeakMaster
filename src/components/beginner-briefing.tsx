@@ -92,9 +92,8 @@ export function BeginnerBriefing() {
         }}
       >
         <div className="briefing-head">
-          <p className="eyebrow">Optional · Beginner Briefing</p>
           <h2 className="display" id="briefing-title">
-            New to boardrooms?
+            Beginner briefing: new to boardrooms?
           </h2>
           <p>A short guide in plain English. It never opens unless you ask for it.</p>
         </div>

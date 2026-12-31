@@ -2,8 +2,30 @@ import Link from "next/link";
 import { Arrow } from "@/components/arrow";
 import { Brand } from "@/components/brand";
 import { Doors } from "@/components/doors";
+import { CoachingIcon, MeasuredIcon } from "@/components/feedback-icons";
 import { Photo } from "@/components/photo";
 import { ThemeToggle } from "@/components/theme-toggle";
+
+const STEPS = [
+  {
+    title: "Choose a door",
+    text: "Interviews open setup directly. Panels, Presentations and Boardroom ask which format or seat you want first.",
+  },
+  {
+    title: "Set up the room",
+    text: "Pick your field, the interviewer’s manner, and the length. Add your CV and the job description if you want.",
+  },
+  {
+    title: "Step inside and speak",
+    text: "After a quick mic and camera check, the door opens. The interviewer asks, listens, and follows up on what you said.",
+  },
+  {
+    title: "Rate yourself, then read",
+    text: "Score yourself from 0 to 100, then compare it with your Practice Estimate and read your coaching.",
+  },
+];
+
+const MEASURES = ["Speaking rate (WPM)", "Filler words", "Pause time", "Volume", "Duration"];
 
 export default function LandingPage() {
   return (
@@ -31,62 +53,58 @@ export default function LandingPage() {
 
       <main id="main" className="landing" tabIndex={-1}>
         <section className="hero">
-          <div>
-            <p className="eyebrow-pill">Desktop Speech &amp; Interview Rehearsal Studio</p>
-            <h1 className="display">
-              Practise the rooms that matter — before you walk into them.
-            </h1>
-            <p className="hero-sub">
-              Step through a real doorway into 1-on-1 interviews, hackathon judging panels, thesis
-              defences, presentations, and executive boardrooms. Local browser measurements first,
-              plain-English AI coaching second.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn btn-primary" href="/lobby">
-                Enter the Lobby Free <Arrow />
-              </Link>
-              <a className="btn btn-secondary" href="#how-it-works">
-                See How It Works
-              </a>
-            </div>
-            <ul className="trust-line">
-              <li>✓ Raw audio &amp; video never stored</li>
-              <li>✓ Edit transcripts &amp; recalculate</li>
-              <li>✓ Built for desktop browsers</li>
-            </ul>
-          </div>
-
-          <div className="preview">
-            <div
-              className="preview-screen"
-              role="img"
-              aria-label="Example of the one-on-one interview room, with Wanjiku Mwangi across the desk and sample measurements for pace, filler words, and time remaining."
-            >
-              <Photo first src="/rooms/interview.jpg" at="50% 30%" width={560} />
-              <span className="preview-chip" style={{ left: 12 }}>
-                Room 01 · One-on-One Interview · <em>Backend Engineering</em>
-              </span>
-              <span className="preview-chip preview-chip-live" style={{ right: 12 }}>
-                Local audio only
-              </span>
-              <div className="preview-name">
-                <b>Wanjiku Mwangi</b>
-                <span>Talent Lead · Friendly</span>
-                <span className="preview-speaking">Speaking now</span>
+          <div className="wrap">
+            <div>
+              <h1 className="display">
+                Practise the rooms that matter — before you walk into them.
+              </h1>
+              <p className="hero-sub">
+                Step through a real doorway into 1-on-1 interviews, hackathon judging panels, thesis
+                defences, presentations, and executive boardrooms. Local browser measurements first,
+                plain-English AI coaching second.
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-primary" href="/lobby">
+                  Enter the Lobby Free <Arrow />
+                </Link>
+                <a className="btn btn-secondary" href="#how-it-works">
+                  See How It Works
+                </a>
               </div>
-              <div className="preview-metrics">
+              <ul className="trust-line">
+                <li>Raw audio and video never stored</li>
+                <li>Edit transcripts and recalculate</li>
+                <li>Built for desktop browsers</li>
+              </ul>
+            </div>
+
+            <div
+              className="doorway"
+              role="img"
+              aria-label="An open door into the one-on-one interview room, with Wanjiku Mwangi at the desk and sample measurements for pace, filler words, and time remaining."
+            >
+              <div className="doorway-photo">
+                <Photo first src="/rooms/interview_door.jpg" at="50% 52%" width={810} />
+              </div>
+              <p className="doorway-caption">
+                <b>Wanjiku Mwangi</b>
+                Talent Lead · One-on-one interview
+              </p>
+              <div className="doorway-measures">
                 <div>
-                  <small>Measured Pace · Locally</small>
-                  <b className="mono">142 WPM</b>
+                  <small>Measured pace, locally</small>
+                  <b className="mono">
+                    142 <span>WPM</span>
+                  </b>
                 </div>
                 <div>
-                  <small>Filler Words</small>
+                  <small>Filler words</small>
                   <b className="mono">
                     1.1 <span>/ min</span>
                   </b>
                 </div>
                 <div>
-                  <small>Time Remaining</small>
+                  <small>Time remaining</small>
                   <b className="mono">11:24</b>
                 </div>
               </div>
@@ -94,82 +112,83 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section id="rooms">
+        <section id="rooms" className="wrap">
           <div className="section-head">
             <h2 className="display">Five doors. Every real speaking room covered.</h2>
-            <p>Pick a door, choose your format, configure your room, step inside.</p>
+            <p>Pick a door, choose your format, set up your room, then step inside.</p>
           </div>
-          <Doors small />
+          <Doors landing />
         </section>
 
-        <section id="how-it-works" className="explain">
-          <article className="explain-card">
-            <div className="explain-top">
-              <span className="badge badge-measured">◆ Measured Locally</span>
-              <span className="mono" style={{ color: "var(--measured-ink)" }}>
-                0 B saved
-              </span>
-            </div>
-            <h2>Objective speech signals first, inside your browser</h2>
-            <p>
-              Speaking rate, fillers, pauses, volume and optional face framing are computed locally.
-              Raw audio and video are never uploaded.
-            </p>
-          </article>
-          <article className="explain-card">
-            <div className="explain-top">
-              <span className="badge badge-ai">✦ AI Coaching Interpretation</span>
-              <span className="mono" style={{ color: "var(--accent-brass)" }}>
-                0–100 Est.
-              </span>
-            </div>
-            <h2>Guidance second, never a grade or emotion diagnosis</h2>
-            <p>
-              Rate yourself 0–100 first, then reveal your Practice Estimate and plain-English
-              coaching. Recalculate after editing your transcript.
-            </p>
-          </article>
-          <article id="privacy" className="explain-card explain-rights">
-            <h2 className="eyebrow">Privacy &amp; your data rights</h2>
-            <ul className="rights">
-              <li>
-                <Tick />
-                <span>
-                  <b>Zero raw audio/video stored</b>Processed in your browser, never saved.
+        <section id="how-it-works" className="wrap">
+          <div className="section-head">
+            <h2 className="display">How a session works</h2>
+            <p>From the lobby to your report in four steps.</p>
+          </div>
+          <ol className="steps">
+            {STEPS.map(({ title, text }, index) => (
+              <li key={title}>
+                <span className="mono" aria-hidden="true">
+                  0{index + 1}
                 </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
               </li>
-              <li>
-                <Tick />
-                <span>
-                  <b>Edit your transcript &amp; recalculate</b>Fix misheard words; word metrics
-                  refresh.
-                </span>
-              </li>
-              <li>
-                <Tick />
-                <span>
-                  <b>Kenya DPA 2019 aligned</b>Export or delete your data anytime.
-                </span>
-              </li>
-            </ul>
-          </article>
+            ))}
+          </ol>
         </section>
 
-        <footer className="public-foot">
-          <span>SpeakMaster · A final-year project at Multimedia University of Kenya</span>
-          <Link className="text-link" href="/privacy">
-            Privacy Policy
-          </Link>
-        </footer>
+        <section className="wrap">
+          <div className="section-head">
+            <h2 className="display">Measurements first, AI second</h2>
+            <p>The numbers come from your browser. The coaching explains them in plain English.</p>
+          </div>
+          <div className="feedback">
+            <div>
+              <p className="feedback-label">
+                <MeasuredIcon /> Measured locally
+              </p>
+              <h3 className="display">Objective speech signals, measured inside your browser</h3>
+              <p>
+                Speaking rate, filler words, pauses, volume and optional face framing are computed on
+                your own computer. Raw audio and video are never uploaded.
+              </p>
+              <ul className="feedback-list">
+                {MEASURES.map((measure) => (
+                  <li key={measure}>{measure}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="feedback-label feedback-label-ai">
+                <CoachingIcon /> AI coaching interpretation
+              </p>
+              <h3 className="display">Guidance second, never a grade or an emotion diagnosis</h3>
+              <p>
+                You rate yourself from 0 to 100 first. Then you see your Practice Estimate, your
+                strengths, and what to fix next. Correct a misheard word in your transcript and the
+                word measures update.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" className="wrap privacy-row">
+          <h2 className="display">Privacy and your data</h2>
+          <p>
+            Your audio and video never leave your browser. You can correct your transcript, and
+            export or delete your data any time.{" "}
+            <Link className="text-link" href="/privacy">
+              Privacy Policy
+            </Link>
+          </p>
+        </section>
       </main>
-    </>
-  );
-}
 
-function Tick() {
-  return (
-    <span className="tick" aria-hidden="true">
-      ✓
-    </span>
+      <footer className="public-foot">
+        <span>SpeakMaster · A final-year project at Multimedia University of Kenya</span>
+        <Link href="/privacy">Privacy Policy</Link>
+      </footer>
+    </>
   );
 }

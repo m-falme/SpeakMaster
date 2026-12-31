@@ -139,7 +139,7 @@ export function PresentationSetup({ initialKind }: { initialKind: PresentationKi
             <ul className="audience-mix">
               {AUDIENCE_MIX.map(({ count, name, about }) => (
                 <li key={name}>
-                  <span className="mono">{count} LISTENERS</span>
+                  <span className="mono">{count} listeners</span>
                   <b>{name}</b>
                   {about}
                 </li>

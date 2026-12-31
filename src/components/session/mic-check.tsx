@@ -72,9 +72,8 @@ export function MicCheck({
       }}
     >
       <div className="check-head">
-        <p className="eyebrow">Before the door opens</p>
         <h2 className="display" id="check-title">
-          Mic &amp; Camera Check
+          Check your mic and camera before the door opens
         </h2>
         <p>
           One-on-One Interview · {plan.topic} · {plan.interviewer.name} ·{" "}

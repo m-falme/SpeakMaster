@@ -1,29 +1,23 @@
 import Link from "next/link";
-import {
-  BoardroomScene,
-  BoothScene,
-  InterviewScene,
-  PanelScene,
-  PresentationScene,
-} from "./door-scenes";
 import { Arrow } from "./arrow";
 import { Photo } from "./photo";
+
+type Picture = { src: string; at: string };
 
 type Door = {
   href: string;
   title: string;
   status: string;
-  /** The room behind this door belongs to a later slice. */
+  /** The room behind this door is not built yet. */
   later?: boolean;
   about: string;
   action: string;
+  /** Written on the hallway floor below the door, in the Lobby. */
   hint: string;
   guide: string;
-  /** The Lobby shows a drawn window and Landing a photograph, as signed off. */
-  Scene: () => React.ReactNode;
-  photo: { src: string; at: string };
-  /** Wording that differs on the signed-off Landing page. */
-  onLanding?: { status?: string; about?: string };
+  photo: Picture;
+  /** The approved landing page shows another panel behind this door. */
+  landingPhoto?: Picture;
 };
 
 const DOORS: readonly Door[] = [
@@ -31,78 +25,71 @@ const DOORS: readonly Door[] = [
     href: "/setup/interview",
     title: "Interviews",
     status: "1-on-1",
-    about: "Strictly 1-on-1 office Q&A with follow-ups. Optional CV & job description.",
+    about: "Strictly 1-on-1 office Q&A with follow-ups. Optional CV and job description.",
     action: "Open Door",
-    hint: "Click · Opens interview setup directly",
+    hint: "Opens interview setup directly",
     guide: "Interviews has no format picker, so its door opens setup directly.",
-    Scene: InterviewScene,
     photo: { src: "/rooms/interview.jpg", at: "50% 40%" },
   },
   {
     href: "/lobby/panels",
     title: "Panels & Defences",
-    status: "2–4 Panellists",
-    about: "Hackathon judging, thesis defences, job & scholarship panels.",
+    status: "2–4 panellists",
+    about: "Hackathon judging, thesis defences, job and scholarship panels.",
     action: "Choose Panel",
-    hint: "Click · Opens the panel format picker",
+    hint: "Opens the panel format picker",
     guide: "Panels & Defences opens a picker where you choose the panel situation.",
-    Scene: PanelScene,
-    photo: { src: "/rooms/room_hackathon.jpg", at: "50% 45%" },
+    photo: { src: "/rooms/room_job.jpg", at: "50% 45%" },
+    landingPhoto: { src: "/rooms/room_hackathon.jpg", at: "50% 45%" },
   },
   {
     href: "/lobby/presentations",
     title: "Presentations",
-    status: "Slides / Stage",
+    status: "Slides / stage",
     about: "Online video call, in-person room, or formal public speaking hall.",
     action: "Choose Mode",
-    hint: "Click · Opens the presentation mode picker",
+    hint: "Opens the presentation mode picker",
     guide: "Presentations opens a picker where you choose the presentation situation.",
-    Scene: PresentationScene,
     photo: { src: "/rooms/presentations_public.jpg", at: "50% 60%" },
   },
   {
     href: "/lobby/boardroom",
     title: "Boardroom",
-    status: "3 Roles",
-    about: "Long-table executive discussion: Chair, Board Member, or Presenter.",
+    status: "3 roles",
+    about: "Long rectangular table: Chair, Board Member, or Presenter.",
     action: "Pick Role",
-    hint: "Click · Opens the boardroom role picker",
+    hint: "Opens the boardroom role picker",
     guide: "Boardroom opens a role picker where you choose your seat at the table.",
-    Scene: BoardroomScene,
     photo: { src: "/rooms/boardroom.jpg", at: "50% 55%" },
-    onLanding: { about: "Long rectangular table: Chair, Board Member, or Presenter." },
   },
   {
     href: "/drills",
     title: "Daily Drills",
-    status: "Not built yet",
+    status: "Coming soon",
     later: true,
-    about: "5 daily vocabulary words + 1–2 min targeted micro-drills.",
-    action: "Enter Booth",
-    hint: "Click · The warm-up booth is not built yet",
-    guide: "Daily Drills will open the warm-up booth. That room is not built yet.",
-    Scene: BoothScene,
+    about: "5 daily vocabulary words and 1–2 minute targeted micro-drills.",
+    action: "Coming soon",
+    hint: "The warm-up booth is coming soon",
+    guide: "Daily Drills will open the warm-up booth. That room is coming soon.",
     photo: { src: "/rooms/booth.jpg", at: "50% 50%" },
-    onLanding: { status: "Today’s Drill Ready" },
   },
 ];
 
-/** The five architectural doors, full size in the Lobby and small on Landing. */
+/** The five doors along the hallway, on the landing page and in the Lobby. */
 export function Doors({
-  small = false,
+  landing = false,
   onPreview,
 }: {
-  small?: boolean;
+  landing?: boolean;
   /** Called with a door's guide on hover or focus, and null when it ends. */
   onPreview?: (guide: string | null) => void;
 }) {
-  const Title = small ? "h3" : "h2";
+  const Title = landing ? "h3" : "h2";
 
   return (
-    <div className={small ? "hallway hallway-small" : "hallway"}>
-      {DOORS.map(({ Scene, photo, onLanding, later, ...door }, index) => {
-        const status = (small && onLanding?.status) || door.status;
-        return (
+    <div className={landing ? "hall hall-landing" : "hall"}>
+      <div className="doors">
+        {DOORS.map((door, index) => (
           <Link
             key={door.href}
             className="door"
@@ -112,34 +99,31 @@ export function Doors({
             onFocus={onPreview && (() => onPreview(door.guide))}
             onBlur={onPreview && (() => onPreview(null))}
           >
-            <div className="door-leaf">
-              <span className="door-top">
-                <span className="door-number mono">ROOM 0{index + 1}</span>
-                <span className={later && !small ? "door-status door-status-later" : "door-status"}>
-                  {status}
+            <span className="door-frame">
+              <span className="door-slab">
+                <span className="door-window">
+                  <Photo {...((landing && door.landingPhoto) || door.photo)} width={570} />
+                  <span className="door-top">
+                    <span className="door-number mono">ROOM 0{index + 1}</span>
+                    <span className="door-status">{door.status}</span>
+                  </span>
+                </span>
+                <span className="door-panel">
+                  <span className="door-handle" aria-hidden="true" />
+                  <Title className="door-title display">{door.title}</Title>
+                  <span className="door-about">{door.about}</span>
+                  <span className="door-action">
+                    {door.action}
+                    {!door.later && <Arrow />}
+                  </span>
                 </span>
               </span>
-              <span className="door-window">
-                {small ? <Photo {...photo} width={215} /> : <Scene />}
-              </span>
-              <span className="door-handle" aria-hidden="true" />
-              <Title className="door-title display">{door.title}</Title>
-              <span className="door-about">{(small && onLanding?.about) || door.about}</span>
-              <span className="door-action">
-                <span>{door.action}</span>
-                <span>
-                  <Arrow />
-                </span>
-              </span>
-            </div>
-            {!small && (
-              <span className="door-hint" aria-hidden="true">
-                {door.hint}
-              </span>
-            )}
+            </span>
+            {!landing && <span className="door-hint">{door.hint}</span>}
           </Link>
-        );
-      })}
+        ))}
+      </div>
+      <div className="hall-floor" />
     </div>
   );
 }

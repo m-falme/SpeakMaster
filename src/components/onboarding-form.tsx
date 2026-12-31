@@ -125,7 +125,7 @@ export function OnboardingForm() {
           disabled={saving}
           onClick={() => leave("/learning-path/baseline")}
         >
-          <span className="recommended">RECOMMENDED</span>
+          <span className="recommended">Recommended</span>
           <b>Start 5-Minute Baseline Assessment <Arrow /></b>
           <span>Builds your personal Learning Path</span>
         </button>

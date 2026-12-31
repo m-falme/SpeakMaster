@@ -1,5 +1,4 @@
 import { describe, expect, test } from "vitest";
-import { LATER, notBuiltYet } from "./later";
 import { activeDestination, crumbsFor, DESTINATIONS } from "./navigation";
 
 const labels = (path: string) => crumbsFor(path).map(({ label }) => label);
@@ -51,21 +50,3 @@ describe("breadcrumbs", () => {
   });
 });
 
-test("later parts name the slice agreed in the plan", () => {
-  const slices = Object.fromEntries(
-    Object.entries(LATER).map(([feature, { slice }]) => [feature, slice]),
-  );
-  expect(slices).toEqual({
-    otherRooms: 6,
-    voicePreview: 5,
-    projects: 6,
-    slides: 7,
-    pdfText: 7,
-    drills: 8,
-    learningPath: 8,
-    baseline: 8,
-    progress: 8,
-    profile: 8,
-  });
-  expect(notBuiltYet("voicePreview")).toBe("Voice previews are not built yet (slice 5).");
-});

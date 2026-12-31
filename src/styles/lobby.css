@@ -4,8 +4,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
-  padding: 30px 0 24px;
+  gap: 40px;
+  padding: 36px 0 28px;
 }
 
 .lobby-head > div {
@@ -13,323 +13,305 @@
 }
 
 .lobby-head h1 {
-  font-size: 34px;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
+  font-size: 38px;
+  line-height: 1.15;
 }
 
-.lobby-head p {
-  /* Room for two lines, so the doors never move when the hint changes. */
-  min-height: 44px;
-  margin-top: 4px;
+.lobby-head > div > p {
+  margin-top: 8px;
   color: var(--ink-secondary);
+  font-size: 15.5px;
+}
+
+/* Room for two lines, so the doors never move when the hint changes. */
+@media (max-width: 1420px) {
+  .lobby-head > div > p {
+    min-height: 3em;
+  }
 }
 
 .drill-card {
-  display: flex;
-  width: 440px;
+  width: 400px;
   flex-shrink: 0;
-  align-items: center;
-  gap: 16px;
-  padding: 14px 16px;
-  border: 1px solid var(--accent-brass-border);
+  padding: 16px 18px;
+  border: 1px solid var(--border-subtle);
   border-radius: 12px;
   background: var(--bg-surface);
-  box-shadow: var(--shadow-card);
-}
-
-.drill-card > div {
-  flex: 1;
 }
 
 .drill-card h2 {
-  color: var(--accent-brass);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.drill-card p {
-  min-height: 0;
-  margin: 0;
-  color: var(--ink-primary);
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
 }
 
-/* Doors: the Lobby uses the full size, the landing page the small one. */
+.drill-card p {
+  margin-top: 3px;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
+}
 
-.hallway {
+/* The hallway: five framed doors standing on one floor */
+
+.hall {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 36px 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 1000px 460px at 50% -40px, var(--spotlight), transparent 70%),
+    var(--hall);
+}
+
+.hall-landing {
+  padding-top: 64px;
+}
+
+.doors {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 24px;
 }
 
 .door {
   position: relative;
   display: flex;
-  height: 495px;
-  padding: 10px 10px 12px;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 18px 18px 8px 8px;
-  background: var(--door-frame);
-  box-shadow: inset 0 2px 8px rgba(24, 23, 21, 0.06);
-  transition:
-    border-color 320ms var(--ease-door),
-    box-shadow 320ms var(--ease-door);
+  border-radius: 8px 8px 0 0;
+}
+
+.door-frame {
+  position: relative;
+  display: flex;
+  width: 100%;
+  padding: 11px 11px 0;
+  border: 1px solid var(--door-frame-border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--door-frame-top), var(--door-frame-bottom));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    var(--shadow-door);
+  transition: border-color 320ms var(--ease-door);
 }
 
 /* The warm light in the gap, faded in because gradients cannot animate. */
-.door::before {
+.door-frame::before {
   content: "";
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
+  inset: 11px 11px 0;
   background: var(--door-ajar);
   opacity: 0;
   transition: opacity 320ms var(--ease-door);
 }
 
-.door-leaf {
+.door-slab {
   position: relative;
   display: flex;
   width: 100%;
   flex-direction: column;
-  padding: 14px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px 12px 4px 4px;
-  background: var(--bg-surface);
-  box-shadow: 0 4px 12px rgba(24, 23, 21, 0.05);
+  overflow: hidden;
+  border: 1px solid var(--door-edge);
+  border-radius: 3px 3px 0 0;
   transform-origin: left center;
-  transition:
-    transform 320ms var(--ease-door),
-    box-shadow 320ms var(--ease-door),
-    border-color 320ms var(--ease-door);
+  transition: transform 320ms var(--ease-door);
 }
 
-.door:hover,
-.door:focus-visible {
-  z-index: 1;
+.door:hover .door-frame,
+.door:focus-visible .door-frame {
   border-color: var(--accent-primary);
-  box-shadow: 0 18px 36px rgba(15, 92, 82, 0.14);
 }
 
-.door:hover::before,
-.door:focus-visible::before {
+.door:hover .door-frame::before,
+.door:focus-visible .door-frame::before {
   opacity: 1;
 }
 
-.door:hover .door-leaf,
-.door:focus-visible .door-leaf {
-  border-color: var(--accent-primary);
-  box-shadow: 12px 14px 28px rgba(24, 23, 21, 0.16);
-  transform: perspective(1200px) rotateY(-12deg);
+.door:hover .door-slab,
+.door:focus-visible .door-slab {
+  transform: perspective(1200px) rotateY(14deg);
 }
 
 /* With reduced motion the door only changes colour; it does not swing. */
 @media (prefers-reduced-motion: reduce) {
-  .door:hover .door-leaf,
-  .door:focus-visible .door-leaf {
+  .door:hover .door-slab,
+  .door:focus-visible .door-slab {
     transform: none;
   }
 }
 
+.door-window {
+  position: relative;
+  display: block;
+  height: 318px;
+  flex: none;
+  overflow: hidden;
+}
+
+/* A shadow behind the two labels */
+.door-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 10, 0.5), rgba(10, 11, 10, 0) 26%);
+}
+
 .door-top {
+  position: absolute;
+  top: 12px;
+  right: 13px;
+  left: 13px;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.door-number,
+.door-status {
+  padding: 2px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--photo-label);
+  font-size: 12px;
 }
 
 .door-number {
-  color: var(--accent-brass);
-  font-size: 11px;
-  font-weight: 600;
+  border-radius: 5px;
+  color: var(--brass-label);
   letter-spacing: 0.08em;
 }
 
 .door-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--ink-muted);
-  font-size: 10.5px;
-  font-weight: 600;
+  border-radius: 999px;
+  color: var(--photo-ink);
 }
 
-.door-status::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--status-positive);
-}
-
-.door-status-later::before {
-  border: 1.5px solid var(--ink-muted);
-  background: none;
-}
-
-.door-window {
+.door-panel {
   position: relative;
-  height: 235px;
-  flex-shrink: 0;
-  overflow: hidden;
-  margin-bottom: 16px;
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  display: flex;
+  min-height: 214px;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 20px 18px;
+  border-top: 1px solid var(--door-frame-border);
+  background: linear-gradient(180deg, var(--door-panel-top), var(--door-panel-bottom));
 }
 
-.door-window svg {
-  width: 100%;
-  height: 100%;
+/* The raised edge of the wooden panel */
+.door-panel::before {
+  content: "";
+  position: absolute;
+  inset: 9px 10px 12px;
+  border: 1px solid var(--door-groove);
+  border-radius: 2px;
 }
 
 .door-handle {
   position: absolute;
-  top: 274px;
-  right: 10px;
-  width: 4px;
-  height: 34px;
-  border-radius: 99px;
-  background: linear-gradient(180deg, #c89b3c 0%, #8a5a10 100%);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  top: 24px;
+  right: 8px;
+  width: 5px;
+  height: 50px;
+  border-radius: 3px;
+  background: var(--door-handle);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .door-title {
-  margin-bottom: 6px;
-  padding-right: 12px;
-  font-size: 21px;
-  line-height: 1.18;
+  padding-right: 8px;
+  font-size: 27px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
 .door-about {
-  flex: 1;
+  margin: 8px 0 12px;
   color: var(--ink-secondary);
-  font-size: 12.5px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
 .door-action {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-subtle);
-  color: var(--ink-secondary);
-  font-size: 12.5px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--door-groove);
+  color: var(--accent-primary);
+  font-size: 14px;
   font-weight: 600;
-}
-
-.door-action span {
-  transition: transform 320ms var(--ease-door);
 }
 
 .door:hover .door-action,
 .door:focus-visible .door-action {
-  color: var(--accent-primary);
+  color: var(--accent-primary-hover);
 }
 
-.door:hover .door-action span:first-child,
-.door:focus-visible .door-action span:first-child {
-  transform: translateX(4px);
-}
-
+/* Written on the floor in front of the door */
 .door-hint {
   position: absolute;
-  top: -12px;
-  left: 50%;
-  z-index: 2;
-  padding: 2px 9px;
-  border-radius: 999px;
-  background: var(--accent-primary);
-  color: var(--on-accent);
-  font-size: 10.5px;
-  font-weight: 600;
-  opacity: 0;
-  transform: translateX(-50%);
-  transition: opacity 180ms ease;
-  white-space: nowrap;
+  top: calc(100% + 17px);
+  right: -10px;
+  left: -10px;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  text-align: center;
 }
 
-.door:hover .door-hint,
-.door:focus-visible .door-hint {
-  opacity: 1;
+.hall-floor {
+  height: 64px;
+  margin: 0 -36px;
+  border-top: 1px solid var(--door-frame-border);
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 132px,
+      var(--door-groove) 132px 133px
+    ),
+    radial-gradient(ellipse 70% 100% at 50% 0%, var(--spotlight), transparent 75%),
+    linear-gradient(180deg, var(--floor-top), var(--floor-bottom));
 }
 
-.hallway-small {
-  gap: 16px;
+.hall-landing .door-window {
+  height: 262px;
 }
 
-.hallway-small .door {
-  height: 226px;
-  padding: 8px 8px 9px;
-  border-radius: 16px 16px 7px 7px;
+.hall-landing .door-panel {
+  min-height: 204px;
+  padding: 18px;
 }
 
-.hallway-small .door-leaf {
-  padding: 9px 11px 8px;
-  border-radius: 10px 10px 4px 4px;
+.hall-landing .door-title {
+  font-size: 25px;
 }
 
-.hallway-small .door-top {
-  margin-bottom: 7px;
-}
-
-.hallway-small .door-number,
-.hallway-small .door-status {
-  font-size: 10px;
-}
-
-.hallway-small .door-window {
-  height: 76px;
-  margin-bottom: 9px;
-  border-radius: 7px;
-}
-
-.hallway-small .door-handle {
-  top: 50px;
-  right: 15px;
-  width: 3.5px;
-  height: 26px;
-}
-
-.hallway-small .door-title {
-  margin-bottom: 3px;
-  padding-right: 8px;
-  font-size: 17px;
-  line-height: 1.15;
-}
-
-.hallway-small .door-status::before {
-  width: 5px;
-  height: 5px;
-}
-
-.hallway-small .door-about {
-  padding-right: 6px;
-  font-size: 11.5px;
-  line-height: 1.35;
-}
-
-.hallway-small .door-action {
-  margin-top: 6px;
-  padding-top: 6px;
-  font-size: 11.5px;
+.hall-landing .door-about {
+  font-size: 13.5px;
 }
 
 .last-session {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 24px;
-  padding: 14px 20px;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 16px 20px;
   border: 1px solid var(--border-subtle);
   border-radius: 12px;
   background: var(--bg-surface);
   color: var(--ink-secondary);
-  font-size: 13.5px;
+  font-size: 14.5px;
+}
+
+.last-session-label {
+  flex: none;
+  padding-right: 16px;
+  border-right: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .last-session strong {
@@ -528,17 +510,9 @@
   color: #181715;
 }
 
-.call-slide small {
-  display: block;
-  color: #a16207;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
-
 .call-slide b {
   display: block;
-  margin: 6px 0 14px;
+  margin-bottom: 18px;
   font-size: 21px;
 }
 
@@ -680,16 +654,16 @@
 .briefing-btn {
   flex-shrink: 0;
   padding: 11px 18px;
-  border: 1px solid var(--accent-brass-border);
+  border: 1px solid var(--border-strong);
   border-radius: 10px;
-  background: var(--accent-brass-soft);
-  color: var(--accent-brass);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
   font-size: 13.5px;
   font-weight: 600;
 }
 
 .briefing-btn:hover {
-  border-color: var(--accent-brass);
+  border-color: var(--ink-muted);
 }
 
 .roles {
@@ -726,15 +700,6 @@
 .role-card:focus-within .role-icon {
   background: var(--accent-primary-soft);
   color: var(--accent-primary);
-}
-
-.role-kicker {
-  margin-bottom: 6px;
-  color: var(--accent-brass);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .role-card h2 {
@@ -790,7 +755,7 @@
   border: 1px solid var(--border-subtle);
   border-radius: 20px;
   background: var(--dialog);
-  box-shadow: 0 30px 80px rgba(24, 23, 21, 0.28);
+  box-shadow: var(--shadow-panel);
   color: var(--ink-primary);
 }
 
@@ -804,11 +769,11 @@
 }
 
 .briefing-head h2 {
-  margin-top: 6px;
-  font-size: 30px;
+  font-size: 32px;
+  line-height: 1.2;
 }
 
-.briefing-head p:last-child {
+.briefing-head p {
   margin-top: 6px;
   color: var(--ink-secondary);
 }

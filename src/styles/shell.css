@@ -5,16 +5,15 @@
   flex-shrink: 0;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .brand-mark {
   display: grid;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   border-radius: 7px;
   background: var(--accent-primary);
@@ -30,7 +29,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 0 40px;
+  padding: 0 max(40px, calc((100% - 1360px) / 2));
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-bar);
   backdrop-filter: blur(8px);
@@ -112,15 +111,22 @@
 .streak-pill {
   display: inline-flex;
   align-items: center;
+  height: 36px;
   gap: 6px;
-  padding: 5px 12px;
-  border: 1px solid var(--accent-brass-border);
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
   border-radius: 999px;
-  background: var(--accent-brass-soft);
-  color: var(--accent-brass);
-  font-size: 12.5px;
-  font-weight: 600;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
   white-space: nowrap;
+}
+
+.streak-pill svg {
+  color: var(--accent-brass);
+}
+
+.streak-pill .mono {
+  color: var(--ink-primary);
 }
 
 .theme-toggle {
@@ -154,8 +160,8 @@
 
 .avatar {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   place-items: center;
   border-radius: 999px;
   background: var(--ink-primary);
@@ -208,7 +214,7 @@
   align-items: center;
   gap: 16px;
   padding: 12px 12px 12px 18px;
-  border: 1px solid var(--accent-brass-border);
+  border: 1px solid var(--border-strong);
   border-radius: 14px;
   background: var(--bg-surface);
   box-shadow: var(--shadow-raised);
@@ -216,7 +222,7 @@
   pointer-events: auto;
 }
 
-/* Pages for parts that belong to a later slice */
+/* Pages for parts that are coming soon */
 
 .later {
   display: grid;
@@ -235,26 +241,25 @@
 .later-door {
   height: 250px;
   padding: 10px 10px 0;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: 16px 16px 6px 6px;
-  background: var(--door-frame);
+  border: 1px solid var(--door-frame-border);
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, var(--door-frame-top), var(--door-frame-bottom));
 }
 
 .later-door span {
   display: block;
   height: 100%;
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--door-edge);
+  border-radius: 3px 3px 0 0;
   background:
-    linear-gradient(180deg, #c89b3c, #8a5a10) right 14px top 55% / 4px 34px no-repeat,
-    var(--bg-surface);
+    var(--door-handle) right 9px top 55% / 5px 50px no-repeat,
+    linear-gradient(180deg, var(--door-panel-top), var(--door-panel-bottom));
 }
 
 .later h1 {
-  margin: 8px 0 10px;
-  font-size: 34px;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  font-size: 38px;
+  line-height: 1.15;
 }
 
 .later p {

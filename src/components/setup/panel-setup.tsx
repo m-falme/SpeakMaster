@@ -137,7 +137,7 @@ export function PanelSetup({
             choose="several"
             people={people}
             selected={seats.selected}
-            chair={{ id: panel.chairId, badge: "PANEL CHAIR" }}
+            chair={{ id: panel.chairId, badge: "Panel chair" }}
             surprise={{ tag: "Balanced mix", about: panel.surpriseAbout }}
             surprised={seats.surprised}
             onSurprise={seats.setSurprised}

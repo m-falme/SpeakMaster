@@ -21,8 +21,9 @@ export default async function OnboardingPage() {
         <AccountMenu account={viewer && { name: viewer.name, email: viewer.email }} />
       </header>
       <main className="onboarding">
-        <p className="eyebrow">{name ? `Welcome, ${name}` : "Welcome"}</p>
-        <h1 className="display">Let’s set up your practice</h1>
+        <h1 className="display">
+          {name ? `Welcome, ${name}. Let’s set up your practice` : "Let’s set up your practice"}
+        </h1>
         <p className="lead">
           Three quick choices. We use them to pick your default topics, daily drill words, and room
           contexts.

@@ -312,15 +312,15 @@ export const PANELS: Record<PanelFormat, Panel> = {
 
 /**
  * The custom panel seats up to four, but only three people are named so far.
- * The fourth is chosen in slice 6, so the seat is shown without a made-up name.
+ * The fourth is not chosen yet, so the seat is shown without a made-up name.
  */
 export const FOURTH_PANELLIST: Person = {
   id: "fourth-panellist",
   name: "Fourth Panellist",
   role: "Not named yet",
-  tag: "Slice 6",
+  tag: "Coming soon",
   tone: "neutral",
-  about: "This seat is kept for a fourth person, who is added in slice 6.",
+  about: "This fourth seat will open when custom panels arrive.",
 };
 
 export const CUSTOM_PANEL_KINDS = [
@@ -428,7 +428,6 @@ export const BOARD_ROLES: Record<
 /** The three role cards, also used by the Beginner Briefing. */
 export const BOARD_ROLE_CARDS: readonly {
   role: BoardRole;
-  verb: string;
   title: string;
   aside?: string;
   about: string;
@@ -437,7 +436,6 @@ export const BOARD_ROLE_CARDS: readonly {
 }[] = [
   {
     role: "chair",
-    verb: "Lead",
     title: "Chair",
     about:
       "Lead the meeting, open agenda items, manage turns, keep discussions on time, and summarise decisions.",
@@ -446,7 +444,6 @@ export const BOARD_ROLE_CARDS: readonly {
   },
   {
     role: "member",
-    verb: "Contribute",
     title: "Board Member",
     aside: "(Contributor)",
     about:
@@ -456,7 +453,6 @@ export const BOARD_ROLE_CARDS: readonly {
   },
   {
     role: "presenter",
-    verb: "Propose",
     title: "Presenter",
     about:
       "Present a business proposal or quarterly update to directors (optional slides) and defend it under executive Q&A.",

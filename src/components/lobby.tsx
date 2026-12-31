@@ -1,10 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { greetingFor } from "@/lib/greeting";
-import { notBuiltYet } from "@/lib/later";
-import { Arrow } from "./arrow";
 import { Doors } from "./doors";
 
 const neverChanges = () => () => {};
@@ -24,20 +21,16 @@ export function Lobby({ name, children }: { name: string | null; children: React
         <div>
           <h1 className="display">
             {greeting}
-            {name && `, ${name}`} — which door are you opening?
+            {name && `, ${name}`}. Which door are you opening?
           </h1>
           <p>
-            Select a room to step inside. Hover any door to preview its etiquette. {guide}
+            {guide ??
+              "Pick a room to practise. Hover any door to preview what happens behind it. Raw audio and video never leave your browser."}
           </p>
         </div>
         <section className="drill-card" aria-labelledby="drill-title">
-          <div>
-            <h2 id="drill-title">Daily drill</h2>
-            <p>No drill today. {notBuiltYet("drills")}</p>
-          </div>
-          <Link className="btn btn-primary btn-small" href="/drills">
-            Start Drill <Arrow />
-          </Link>
+          <h2 id="drill-title">Daily drill</h2>
+          <p>Coming soon. Five words and a short speaking drill each day.</p>
         </section>
       </div>
 
