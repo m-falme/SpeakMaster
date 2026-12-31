@@ -136,7 +136,7 @@ export function InterviewSetup({
         <Part
           large
           title="1. Choose Your Interviewer"
-          hint="One interviewer only · Personality is separate from difficulty · Preview a voice before you choose"
+          hint="One interviewer only · Personality is separate from difficulty · Voice previews are coming soon"
         >
           <People
             choose="one"
@@ -193,8 +193,9 @@ export function InterviewSetup({
             />
           </div>
           <CameraPart
-            title="6. Camera / Visual Notes (MediaPipe)"
-            onAbout="Eye line, posture and hand movement only — never emotion"
+            title="6. Camera"
+            onTitle="Camera On (Self-View)"
+            onAbout="You see yourself in the room. Your camera is not analysed."
             offAbout="Speech measurements & AI coaching without webcam"
             value={camera}
             onChange={setCamera}

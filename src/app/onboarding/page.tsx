@@ -25,8 +25,8 @@ export default async function OnboardingPage() {
           {name ? `Welcome, ${name}. Let’s set up your practice` : "Let’s set up your practice"}
         </h1>
         <p className="lead">
-          Three quick choices. We use them to pick your default topics, daily drill words, and room
-          contexts.
+          Three quick choices. Your field becomes your default topic. The other two are saved for
+          features that are coming soon.
         </p>
         <OnboardingForm />
       </main>

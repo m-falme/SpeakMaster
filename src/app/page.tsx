@@ -59,8 +59,8 @@ export default function LandingPage() {
                 Practise the rooms that matter — before you walk into them.
               </h1>
               <p className="hero-sub">
-                Step through a real doorway into 1-on-1 interviews, hackathon judging panels, thesis
-                defences, presentations, and executive boardrooms. Local browser measurements first,
+                Step through a real doorway into a 1-on-1 interview. Judging panels, thesis defences,
+                presentations, and boardrooms are coming soon. Local browser measurements first,
                 plain-English AI coaching second.
               </p>
               <div className="hero-actions">
@@ -88,7 +88,7 @@ export default function LandingPage() {
               </div>
               <p className="doorway-caption">
                 <b>Wanjiku Mwangi</b>
-                Talent Lead · One-on-one interview
+                Talent Lead · Example interview
               </p>
               <div className="doorway-measures">
                 <div>
@@ -115,7 +115,7 @@ export default function LandingPage() {
         <section id="rooms" className="wrap">
           <div className="section-head">
             <h2 className="display">Five doors. Every real speaking room covered.</h2>
-            <p>Pick a door, choose your format, set up your room, then step inside.</p>
+            <p>Interviews are open now. The other rooms are coming soon.</p>
           </div>
           <Doors landing />
         </section>
@@ -150,8 +150,8 @@ export default function LandingPage() {
               </p>
               <h3 className="display">Objective speech signals, measured inside your browser</h3>
               <p>
-                Speaking rate, filler words, pauses, volume and optional face framing are computed on
-                your own computer. Raw audio and video are never uploaded.
+                Speaking rate, filler words, pauses and volume are computed on your own computer. Raw
+                audio and video are never uploaded.
               </p>
               <ul className="feedback-list">
                 {MEASURES.map((measure) => (
@@ -176,8 +176,8 @@ export default function LandingPage() {
         <section id="privacy" className="wrap privacy-row">
           <h2 className="display">Privacy and your data</h2>
           <p>
-            Your audio and video never leave your browser. You can correct your transcript, and
-            export or delete your data any time.{" "}
+            Your audio and video never leave your browser, and you can correct your transcript.
+            Export and delete are coming soon.{" "}
             <Link className="text-link" href="/privacy">
               Privacy Policy
             </Link>

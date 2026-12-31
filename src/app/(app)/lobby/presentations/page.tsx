@@ -22,7 +22,8 @@ export default function PresentationsPage() {
         aside={<span className="step-pill mono">Step 2 of 3 · Choose mode</span>}
       >
         Both rooms here put you in front of an audience that reacts to how you deliver. The audience
-        listens; nobody is named. Choose your situation; room setup comes next.
+        listens; nobody is named. These rooms are coming soon; for now, choose a situation to
+        explore its setup.
       </PageHead>
 
       <div className="picker picker-two">

@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import { useNotice } from "@/components/notice";
 import { PageHead } from "@/components/page-head";
 import { choiceFromProfile, fieldSummary, type FieldChoice } from "@/lib/fields";
-import { notBuiltYet } from "@/lib/later";
+import { notBuiltYet, ROOM_COMING_SOON } from "@/lib/later";
 import {
   COMMITTEE_AREAS,
   CUSTOM_PANEL_KINDS,
@@ -124,7 +124,7 @@ export function PanelSetup({
         title={`Configure ${panel.name}`}
         aside={<span className="step-pill mono">Room 02 · Panel setup</span>}
       >
-        {panel.intro}
+        {panel.intro} {ROOM_COMING_SOON}
       </PageHead>
 
       <section className="panel">

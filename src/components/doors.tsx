@@ -38,7 +38,7 @@ const DOORS: readonly Door[] = [
     about: "Hackathon judging, thesis defences, job and scholarship panels.",
     action: "Choose Panel",
     hint: "Opens the panel format picker",
-    guide: "Panels & Defences opens a picker where you choose the panel situation.",
+    guide: "Panels & Defences is coming soon. You can choose a panel and explore its setup.",
     photo: { src: "/rooms/room_job.jpg", at: "50% 45%" },
     landingPhoto: { src: "/rooms/room_hackathon.jpg", at: "50% 45%" },
   },
@@ -49,7 +49,7 @@ const DOORS: readonly Door[] = [
     about: "Online video call, in-person room, or formal public speaking hall.",
     action: "Choose Mode",
     hint: "Opens the presentation mode picker",
-    guide: "Presentations opens a picker where you choose the presentation situation.",
+    guide: "Presentations is coming soon. You can choose a mode and explore its setup.",
     photo: { src: "/rooms/presentations_public.jpg", at: "50% 60%" },
   },
   {
@@ -59,7 +59,7 @@ const DOORS: readonly Door[] = [
     about: "Long rectangular table: Chair, Board Member, or Presenter.",
     action: "Pick Role",
     hint: "Opens the boardroom role picker",
-    guide: "Boardroom opens a role picker where you choose your seat at the table.",
+    guide: "Boardroom is coming soon. You can choose your seat and explore its setup.",
     photo: { src: "/rooms/boardroom.jpg", at: "50% 55%" },
   },
   {

@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { PageHead } from "@/components/page-head";
 import { fieldSummary, type FieldChoice } from "@/lib/fields";
+import { ROOM_COMING_SOON } from "@/lib/later";
 import {
   AUDIENCE_MIX,
   PRESENTATION_TIME,
@@ -109,8 +110,9 @@ export function PresentationSetup({ initialKind }: { initialKind: PresentationKi
         }
       >
         {speech
-          ? "Set your speech topic, difficulty, optional slides and time. Next: a quick local mic & camera check."
-          : "Choose Online or In-Person, set your topic, slides and time. Next: a quick local mic & camera check."}
+          ? "Set your speech topic, difficulty, optional slides and time."
+          : "Choose Online or In-Person, set your topic, slides and time."}{" "}
+        {ROOM_COMING_SOON}
       </PageHead>
 
       <div className="setup-grid">

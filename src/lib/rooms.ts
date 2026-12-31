@@ -95,7 +95,7 @@ export const PANELS: Record<PanelFormat, Panel> = {
     name: "Hackathon Judging Panel",
     summaryName: "Hackathon Judging Panel",
     intro:
-      "Pick your judges, choose your saved project, and set slides and time. Next: a quick local mic & camera check.",
+      "Pick your judges, choose your saved project, and set slides and time.",
     chooseTitle: "Choose Your Judges (Select 3–4)",
     chooseHint: "Personalities separate from difficulty · One judge is the panel chair",
     people: "Judges",
@@ -402,7 +402,7 @@ export const BOARD_ROLES: Record<
   chair: {
     name: "Chair",
     intro:
-      "You lead the meeting from your seat: open agenda items, manage turns, and summarise decisions. Next: a quick local mic & camera check.",
+      "You lead the meeting from your seat: open agenda items, manage turns, and summarise decisions.",
     bannerTitle: "You are the Chair.",
     banner:
       "The directors look to you to open each item. You still speak and answer questions.",
@@ -410,7 +410,7 @@ export const BOARD_ROLES: Record<
   member: {
     name: "Board Member",
     intro:
-      "You join as a contributing director: speak at the right moment, build on others, and disagree politely. Next: a quick local mic & camera check.",
+      "You join as a contributing director: speak at the right moment, build on others, and disagree politely.",
     bannerTitle: "You are a Board Member (Contributor).",
     banner:
       "James Kariuki chairs this meeting. You contribute without chairing, and you still speak.",
@@ -418,7 +418,7 @@ export const BOARD_ROLES: Record<
   presenter: {
     name: "Presenter",
     intro:
-      "You present a proposal to the board and defend it while directors challenge assumptions. Next: a quick local mic & camera check.",
+      "You present a proposal to the board and defend it while directors challenge assumptions.",
     bannerTitle: "You are the Presenter.",
     banner:
       "Proposal slides are optional. Directors will question the budget, the risk, and what is missing.",

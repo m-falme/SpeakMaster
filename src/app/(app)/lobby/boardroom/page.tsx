@@ -41,8 +41,8 @@ export default function BoardroomPage() {
         title="Choose your seat at the table"
         aside={<BeginnerBriefing />}
       >
-        A long boardroom table, seen from your own seat, with named directors around it. Pick the
-        role you want to practise. These are seats, not outfits.
+        A long boardroom table, seen from your own seat, with named directors around it. This room
+        is coming soon; for now, pick a role to explore its setup.
       </PageHead>
 
       <div className="roles">

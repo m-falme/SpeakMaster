@@ -279,7 +279,7 @@ export function ActionBar({
   return (
     <div className="action-bar">
       <p>
-        <strong>Ready to check:</strong>{" "}
+        <strong>{onEnter ? "Ready to check:" : "Room coming soon:"}</strong>{" "}
         {/* Splitting on a captured group puts the minutes at the odd places. */}
         {summary.split(/(\d+ min)/).map((text, index) =>
           index % 2 ? (

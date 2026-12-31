@@ -25,7 +25,7 @@ export function Lobby({ name, children }: { name: string | null; children: React
           </h1>
           <p>
             {guide ??
-              "Pick a room to practise. Hover any door to preview what happens behind it. Raw audio and video never leave your browser."}
+              "Interviews are open. The other rooms are coming soon. Hover any door to preview it. Audio and video never leave your browser."}
           </p>
         </div>
         <section className="drill-card" aria-labelledby="drill-title">

@@ -21,7 +21,7 @@ const jetBrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jet
 export const metadata: Metadata = {
   title: { default: "SpeakMaster", template: "%s · SpeakMaster" },
   description:
-    "Practise interviews, panels and defences, presentations, and boardroom meetings before you walk into them.",
+    "Practise one-on-one interviews before you walk into them. Panels and defences, presentations, and boardroom meetings are coming soon.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { PageHead } from "@/components/page-head";
 import { fieldSummary, type FieldChoice } from "@/lib/fields";
+import { ROOM_COMING_SOON } from "@/lib/later";
 import {
   BOARD_CHAIR_ID,
   BOARD_ROLES,
@@ -69,7 +70,7 @@ export function BoardroomSetup({ role }: { role: BoardRole }) {
         title={`Configure Boardroom · ${name}`}
         aside={<span className="step-pill mono">Room 04 · Boardroom setup</span>}
       >
-        {intro}
+        {intro} {ROOM_COMING_SOON}
       </PageHead>
 
       <div className="role-banner">

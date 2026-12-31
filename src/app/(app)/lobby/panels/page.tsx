@@ -76,7 +76,8 @@ export default function PanelsPage() {
         aside={<span className="step-pill mono">Step 2 of 3 · Choose format</span>}
       >
         Every room here seats you across from 2–4 named panellists. One of them is the panel chair,
-        who opens the session and explains the format. Choose your situation; room setup comes next.
+        who opens the session and explains the format. These rooms are coming soon; for now, choose
+        a situation to explore its setup.
       </PageHead>
       <div className="picker">
         {CARDS.map(({ format, shown, limits, feature, highlight, about, action }) => (

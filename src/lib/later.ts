@@ -15,6 +15,9 @@ const LATER = {
   profile: "Profile and settings are",
 } as const;
 
+/** Ends the introduction on the setup screen of a room that is not built yet. */
+export const ROOM_COMING_SOON = "This room is coming soon. For now, you can explore its setup.";
+
 export type LaterFeature = keyof typeof LATER;
 export const LATER_FEATURES = Object.keys(LATER) as LaterFeature[];
 

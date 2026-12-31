@@ -4,9 +4,9 @@ import { Brand } from "./brand";
 import { Photo } from "./photo";
 
 const PROMISES = [
-  "Five real rooms: interviews, panels, presentations, boardroom, daily drills.",
+  "Practise one-on-one interviews now. Four more rooms are coming soon.",
   "Raw audio and video are never stored or uploaded.",
-  "Your records stay yours: export or delete them anytime.",
+  "You can correct your transcript. Export and delete are coming soon.",
 ];
 
 /** Why someone was sent back to an account page without a login. */
